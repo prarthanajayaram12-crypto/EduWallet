@@ -1,4 +1,7 @@
 
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -16,6 +19,9 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const razorpayRoutes = require("./routes/razorpayRoutes");
 const parentRoutes = require("./routes/parentRoutes");
 const demandRoutes = require("./routes/demandRoutes");
+
+// NEW MENU ROUTE
+const menuRoutes = require("./routes/menuRoutes");
 
 const app = express();
 
@@ -43,6 +49,9 @@ app.use("/api", razorpayRoutes);
 app.use("/api", parentRoutes);
 app.use("/api", demandRoutes);
 
+// NEW MENU API
+app.use("/api/menu", menuRoutes);
+
 // Start server
 const PORT = process.env.PORT || 5000;
 
@@ -55,8 +64,13 @@ async function startServer() {
         `EduWallet Backend running at http://localhost:${PORT}`
       );
     });
+
   } catch (error) {
-    console.error("Failed to start EduWallet:", error.message);
+    console.error(
+      "Failed to start EduWallet:",
+      error.message
+    );
+
     process.exit(1);
   }
 }

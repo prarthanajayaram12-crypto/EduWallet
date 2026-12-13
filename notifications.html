@@ -2,207 +2,557 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Notifications</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Notifications</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #e8f0ff;
+  color: #1b2d4b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #10204a, #1b3d7d);
+  color: white;
+  padding: 28px 18px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  padding: 5px 12px 35px;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  color: #a9c5f5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.nav-link {
+  display: block;
+  color: #dce8ff;
+  text-decoration: none;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #3678d8;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: white;
+  color: #174579;
+  border: none;
+  padding: 9px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+  color: #142d52;
+  margin-bottom: 7px;
+}
+
+.page-heading p {
+  color: #71809b;
+  font-size: 14px;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2456ad;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notification-card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #d6e3f8;
+  border-left: 5px solid #3678d8;
+  box-shadow: 0 5px 18px rgba(30, 65, 120, 0.05);
+  transition: 0.2s;
+}
+
+.notification-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(30, 65, 120, 0.09);
+}
+
+.notification-card.read {
+  border-left-color: #a9bad3;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.notification-header h3 {
+  color: #18365f;
+  font-size: 17px;
+}
+
+.notification-message {
+  color: #52627c;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.notification-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #8795aa;
+  font-size: 12px;
+}
+
+.notification-type {
+  background: #edf4ff;
+  color: #2456ad;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status.unread {
+  background: #e7f0ff;
+  color: #2456ad;
+}
+
+.status.read {
+  background: #e6f7ee;
+  color: #16845b;
+}
+
+.read-btn {
+  background: #3678d8;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.read-btn:hover {
+  background: #2456ad;
+}
+
+.read-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-card {
+  background: white;
+  border: 1px solid #d6e3f8;
+  border-radius: 13px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #71809b;
+}
+
+.empty-card h3 {
+  color: #18365f;
+  margin-bottom: 8px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #2456ad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 750px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .logo {
+    padding: 5px 8px 18px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .nav-link {
+    display: inline-block;
+    margin: 3px;
+  }
+
+  .topbar {
+    padding: 17px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .notification-card {
+    padding: 17px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Notifications</span>
-      <button id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <h1>Notifications</h1>
-    <p id="message" role="status">Loading notifications…</p>
+<div class="layout">
 
-    <section id="notificationList" class="card">
-      <p>Loading…</p>
+  <aside class="sidebar">
+    <div class="logo">EduWallet</div>
+
+    <h3>Navigation</h3>
+
+    <a href="#" id="dashboardLink" class="nav-link">Dashboard</a>
+    <a href="transactions.html" class="nav-link">Transactions</a>
+    <a href="notifications.html" class="nav-link active">Notifications</a>
+    <a href="settings.html" class="nav-link">Settings</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h2>Notifications</h2>
+
+      <div class="topbar-right">
+        <span id="userName">User</span>
+        <button id="logoutBtn" class="logout-btn" type="button">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="page-heading">
+        <h1>Notifications</h1>
+        <p>Stay updated with your latest EduWallet activities.</p>
+      </div>
+
+      <p id="message" class="message" role="status">
+        Loading notifications...
+      </p>
+
+      <section id="notificationList" class="notification-list">
+        <div class="empty-card">
+          Loading notifications...
+        </div>
+      </section>
+
+      <a href="#" id="backLink" class="back-link">
+        ← Back to Dashboard
+      </a>
+
     </section>
-
-    <p>
-      <a id="dashboardLink" href="index.html">Dashboard</a>
-      &nbsp; | &nbsp;
-      <a href="wallet.html">Wallet</a>
-      &nbsp; | &nbsp;
-      <a href="transactions.html">Transactions</a>
-    </p>
   </main>
+</div>
 
-  <script>
-   const API = "https://eduwallet-c8hd.onrender.com/api";
-    const token = sessionStorage.getItem("token");
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
 
-    let user = {};
+let user = {};
 
-    try {
-      user = JSON.parse(sessionStorage.getItem("user") || "{}");
-    } catch {
-      user = {};
-    }
+try {
+  user = JSON.parse(sessionStorage.getItem("user") || "{}");
+} catch {
+  user = {};
+}
 
-    const message = document.getElementById("message");
-    const list = document.getElementById("notificationList");
+const message = document.getElementById("message");
+const list = document.getElementById("notificationList");
 
-    function showMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b42318" : "#18794e";
-    }
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.style.color = isError ? "#b42318" : "#2456ad";
+}
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-      window.location.href = "login.html";
+function getDashboard() {
+  return user.role === "Admin" ? "admin-dashboard.html" :
+    user.role === "Student" ? "student-dashboard.html" :
+    user.role === "Canteen" ? "canteen-dashboard.html" :
+    "wallet.html";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+});
+
+if (!token || !user.role) {
+  window.location.href = "login.html";
+} else {
+  document.getElementById("userName").textContent =
+    user.name || user.username || user.role;
+
+  document.getElementById("dashboardLink").href = getDashboard();
+  document.getElementById("backLink").href = getDashboard();
+
+  if (!["Admin", "Parent", "Student", "Canteen"].includes(user.role)) {
+    list.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "empty-card";
+    empty.textContent = "You do not have permission to view notifications.";
+    list.appendChild(empty);
+
+    showMessage("Access denied.", true);
+  } else {
+    loadNotifications();
+  }
+}
+
+function showEmpty(text) {
+  list.replaceChildren();
+
+  const empty = document.createElement("div");
+  empty.className = "empty-card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "No Notifications";
+
+  const description = document.createElement("p");
+  description.textContent = text;
+
+  empty.append(heading, description);
+  list.appendChild(empty);
+}
+
+async function loadNotifications() {
+  list.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "empty-card";
+  loading.textContent = "Loading notifications...";
+  list.appendChild(loading);
+
+  showMessage("Fetching notifications...");
+
+  try {
+    const response = await fetch(API + "/notifications", {
+      headers: {
+        "Authorization": "Bearer " + token
+      }
     });
 
-    if (!token || !user.role) {
-      window.location.href = "login.html";
-    } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || user.role;
+    const data = await response.json().catch(() => ({}));
 
-      document.getElementById("dashboardLink").href =
-        user.role === "Admin" ? "admin-dashboard.html" :
-        user.role === "Student" ? "student-dashboard.html" :
-        user.role === "Canteen" ? "canteen-dashboard.html" :
-        "wallet.html";
-
-      // Canteen users are now allowed to view notifications.
-      if (!["Admin", "Parent", "Student", "Canteen"].includes(user.role)) {
-        list.replaceChildren();
-        showMessage("You do not have permission to view notifications.", true);
-      } else {
-        loadNotifications();
-      }
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to load notifications.");
     }
 
-    async function loadNotifications() {
-      list.replaceChildren();
+    const notifications = data.notifications;
 
-      const loading = document.createElement("p");
-      loading.textContent = "Loading notifications…";
-      list.appendChild(loading);
+    if (!Array.isArray(notifications)) {
+      throw new Error("Unexpected notification response.");
+    }
 
-      showMessage("Fetching notifications…");
+    list.replaceChildren();
 
-      try {
-        const response = await fetch(API + "/notifications", {
-          headers: {
-            "Authorization": "Bearer " + token
-          }
-        });
+    if (notifications.length === 0) {
+      showEmpty("You have no notifications yet.");
+      showMessage("No notifications found.");
+      return;
+    }
 
-        const data = await response.json().catch(() => ({}));
+    notifications.forEach((notification) => {
+      const item = document.createElement("article");
+      item.className = "notification-card";
 
-        if (!response.ok) {
-          throw new Error(
-            data.message || "Unable to load notifications."
-          );
-        }
+      if (notification.isRead) {
+        item.classList.add("read");
+      }
 
-        const notifications = data.notifications;
+      const header = document.createElement("div");
+      header.className = "notification-header";
 
-        if (!Array.isArray(notifications)) {
-          throw new Error("Unexpected notification response.");
-        }
+      const heading = document.createElement("h3");
+      heading.textContent = notification.title || "Notification";
 
-        list.replaceChildren();
+      const status = document.createElement("span");
+      status.className = "status " +
+        (notification.isRead ? "read" : "unread");
+      status.textContent = notification.isRead ? "Read" : "Unread";
 
-        if (notifications.length === 0) {
-          const empty = document.createElement("p");
-          empty.textContent = "You have no notifications yet.";
-          list.appendChild(empty);
-          showMessage("No notifications found.");
-          return;
-        }
+      header.append(heading, status);
 
-        notifications.forEach((notification) => {
-          const item = document.createElement("article");
-          item.className = "card";
+      const content = document.createElement("p");
+      content.className = "notification-message";
+      content.textContent = notification.message || "";
 
-          const heading = document.createElement("h3");
-          heading.textContent = notification.title || "Notification";
+      const details = document.createElement("div");
+      details.className = "notification-details";
 
-          const content = document.createElement("p");
-          content.textContent = notification.message || "";
+      const type = document.createElement("span");
+      type.className = "notification-type";
+      type.textContent = notification.type || "General";
 
-          const details = document.createElement("p");
-          details.textContent =
-            (notification.type || "General") + " • " +
-            (notification.createdAt
-              ? new Date(notification.createdAt).toLocaleString("en-IN")
-              : "");
+      const date = document.createElement("span");
+      date.textContent = notification.createdAt
+        ? new Date(notification.createdAt).toLocaleString("en-IN")
+        : "";
 
-          item.append(heading, content, details);
+      details.append(type, date);
 
-          // Canteen users can view notifications but cannot mark them read.
-          if (user.role === "Canteen") {
-            const status = document.createElement("p");
-            status.textContent = notification.isRead
-              ? "Read"
-              : "Unread";
-            item.appendChild(status);
-          } else if (notification.isRead) {
-            const status = document.createElement("p");
-            status.textContent = "Read";
-            item.appendChild(status);
-          } else {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = "Mark as read";
+      item.append(header, content, details);
 
-            button.addEventListener("click", async () => {
-              button.disabled = true;
+      if (user.role === "Canteen") {
+        // Canteen can view notifications but cannot mark them read.
+      } else if (!notification.isRead) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "read-btn";
+        button.textContent = "Mark as Read";
 
-              try {
-                const result = await fetch(
-                  API + "/notifications/" +
-                    encodeURIComponent(notification._id) + "/read",
-                  {
-                    method: "PATCH",
-                    headers: {
-                      "Authorization": "Bearer " + token
-                    }
-                  }
-                );
+        button.addEventListener("click", async () => {
+          button.disabled = true;
 
-                const resultData = await result.json().catch(() => ({}));
-
-                if (!result.ok) {
-                  throw new Error(
-                    resultData.message || "Could not mark as read."
-                  );
+          try {
+            const result = await fetch(
+              API + "/notifications/" +
+                encodeURIComponent(notification._id) + "/read",
+              {
+                method: "PATCH",
+                headers: {
+                  "Authorization": "Bearer " + token
                 }
-
-                showMessage("Notification marked as read.");
-                await loadNotifications();
-              } catch (error) {
-                button.disabled = false;
-                showMessage(error.message, true);
               }
-            });
+            );
 
-            item.appendChild(button);
+            const resultData = await result.json().catch(() => ({}));
+
+            if (!result.ok) {
+              throw new Error(
+                resultData.message || "Could not mark as read."
+              );
+            }
+
+            showMessage("Notification marked as read.");
+            await loadNotifications();
+
+          } catch (error) {
+            button.disabled = false;
+            showMessage(error.message, true);
           }
-
-          list.appendChild(item);
         });
 
-        showMessage("Notifications loaded.");
-      } catch (error) {
-        list.replaceChildren();
-
-        const errorText = document.createElement("p");
-        errorText.textContent = error.message;
-        list.appendChild(errorText);
-
-        showMessage(error.message, true);
+        item.appendChild(button);
       }
-    }
-  </script>
+
+      list.appendChild(item);
+    });
+
+    showMessage("Notifications loaded.");
+
+  } catch (error) {
+    showEmpty(error.message);
+    showMessage(error.message, true);
+  }
+}
+</script>
+
 </body>
 </html>

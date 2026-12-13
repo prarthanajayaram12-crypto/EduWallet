@@ -2,96 +2,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Settings</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Settings</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #e8f0ff;
+  color: #1b2d4b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #10204a, #1b3d7d);
+  color: white;
+  padding: 28px 18px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  padding: 5px 12px 35px;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  color: #a9c5f5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.nav-link {
+  display: block;
+  color: #dce8ff;
+  text-decoration: none;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #3678d8;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: white;
+  color: #174579;
+  border: none;
+  padding: 9px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+  color: #142d52;
+  margin-bottom: 7px;
+}
+
+.page-heading p {
+  color: #71809b;
+  font-size: 14px;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2456ad;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #d6e3f8;
+  box-shadow: 0 5px 18px rgba(30, 65, 120, 0.06);
+  border-top: 4px solid #3678d8;
+}
+
+.card.full-width {
+  grid-column: 1 / -1;
+}
+
+.card-heading {
+  margin-bottom: 22px;
+}
+
+.card-heading h2 {
+  color: #18365f;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.card-heading p {
+  color: #8795aa;
+  font-size: 13px;
+}
+
+.account-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.detail-box {
+  background: #f3f7ff;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e2ebfa;
+}
+
+.detail-box label {
+  display: block;
+  color: #71809b;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.detail-box strong {
+  color: #18365f;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.security-box {
+  background: #f3f7ff;
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid #e2ebfa;
+  margin-bottom: 18px;
+}
+
+.security-box p {
+  color: #52627c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.session-status {
+  display: inline-block;
+  margin-top: 12px;
+  background: #e6f7ee;
+  color: #16845b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logout-all-btn {
+  background: #d94b4b;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-all-btn:hover {
+  background: #bd3535;
+}
+
+.muted {
+  margin-top: 15px;
+  color: #8795aa;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.quick-link {
+  display: block;
+  padding: 17px;
+  background: #f3f7ff;
+  border: 1px solid #e2ebfa;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #2456ad;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.quick-link:hover {
+  background: #e5efff;
+  border-color: #3678d8;
+  transform: translateY(-2px);
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #2456ad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card.full-width {
+    grid-column: auto;
+  }
+
+  .quick-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .logo {
+    padding: 5px 8px 18px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .nav-link {
+    display: inline-block;
+    margin: 3px;
+  }
+
+  .topbar {
+    padding: 17px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-details,
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Settings</span>
-      <button id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <h1>Settings</h1>
-    <p id="message" role="status"></p>
+<div class="layout">
 
-    <section class="card">
-      <h2>Account</h2>
-      <p>Signed in as: <strong id="accountName">—</strong></p>
-      <p>Account role: <strong id="accountRole">—</strong></p>
-      <p>Username: <strong id="accountUsername">—</strong></p>
-    </section>
+  <aside class="sidebar">
+    <div class="logo">EduWallet</div>
 
-    <section class="card">
-      <h2>Privacy and Security</h2>
-      <p>Your account uses a login session to access EduWallet.</p>
-      <button id="logoutAllBtn" type="button">Log Out</button>
-      <p class="muted">
-        Password changes and notification preferences are not available here yet.
-      </p>
-    </section>
+    <h3>Navigation</h3>
 
-    <section class="card">
-      <h2>Quick Links</h2>
-      <p><a id="dashboardLink" href="index.html">Dashboard</a></p>
-      <p><a href="profile.html">My Profile</a></p>
-      <p><a href="wallet.html">My Wallet</a></p>
-      <p><a href="notifications.html">Notifications</a></p>
+    <a href="#" id="dashboardLink" class="nav-link">Dashboard</a>
+    <a href="transactions.html" class="nav-link">Transactions</a>
+    <a href="notifications.html" class="nav-link">Notifications</a>
+    <a href="profile.html" class="nav-link">My Profile</a>
+    <a href="settings.html" class="nav-link active">Settings</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h2>Settings</h2>
+
+      <div class="topbar-right">
+        <span id="userName">User</span>
+        <button id="logoutBtn" class="logout-btn" type="button">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="page-heading">
+        <h1>Settings</h1>
+        <p>Manage your account information and security preferences.</p>
+      </div>
+
+      <p id="message" class="message" role="status"></p>
+
+      <div class="settings-grid">
+
+        <section class="card">
+          <div class="card-heading">
+            <h2>Account Information</h2>
+            <p>Your EduWallet account details.</p>
+          </div>
+
+          <div class="account-details">
+
+            <div class="detail-box">
+              <label>Full Name</label>
+              <strong id="accountName">—</strong>
+            </div>
+
+            <div class="detail-box">
+              <label>Account Role</label>
+              <strong id="accountRole">—</strong>
+            </div>
+
+            <div class="detail-box">
+              <label>Username</label>
+              <strong id="accountUsername">—</strong>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <h2>Privacy & Security</h2>
+            <p>Manage your current login session.</p>
+          </div>
+
+          <div class="security-box">
+            <p>
+              Your EduWallet account uses a secure login session
+              to access your account and dashboard.
+            </p>
+
+            <span class="session-status">● Session Active</span>
+          </div>
+
+          <button id="logoutAllBtn" class="logout-all-btn" type="button">
+            Log Out
+          </button>
+
+          <p class="muted">
+            Password changes and notification preferences
+            are not available here yet.
+          </p>
+        </section>
+
+        <section class="card full-width">
+          <div class="card-heading">
+            <h2>Quick Navigation</h2>
+            <p>Quickly access other EduWallet pages.</p>
+          </div>
+
+          <div class="quick-links">
+            <a href="#" id="quickDashboard" class="quick-link">
+              Dashboard →
+            </a>
+
+            <a href="profile.html" class="quick-link">
+              My Profile →
+            </a>
+
+            <a href="transactions.html" class="quick-link">
+              Transactions →
+            </a>
+
+            <a href="notifications.html" class="quick-link">
+              Notifications →
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <a href="#" id="backLink" class="back-link">
+        ← Back to Dashboard
+      </a>
+
     </section>
   </main>
+</div>
 
-  <script>
-    let user = {};
+<script>
+let user = {};
 
-    try {
-      user = JSON.parse(sessionStorage.getItem("user") || "{}");
-    } catch {
-      user = {};
-    }
+try {
+  user = JSON.parse(sessionStorage.getItem("user") || "{}");
+} catch {
+  user = {};
+}
 
-    const token = sessionStorage.getItem("token");
+const token = sessionStorage.getItem("token");
 
-    function logout() {
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-      window.location.href = "login.html";
-    }
+function logout() {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+}
 
-    document.getElementById("logoutBtn")
-      .addEventListener("click", logout);
+document.getElementById("logoutBtn")
+  .addEventListener("click", logout);
 
-    document.getElementById("logoutAllBtn")
-      .addEventListener("click", logout);
+document.getElementById("logoutAllBtn")
+  .addEventListener("click", logout);
 
-    if (!token || !user.role) {
-      window.location.href = "login.html";
-    } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || "Settings";
+if (!token || !user.role) {
+  window.location.href = "login.html";
+} else {
 
-      document.getElementById("accountName").textContent =
-        user.name || "Not available";
+  document.getElementById("userName").textContent =
+    user.name || user.username || "User";
 
-      document.getElementById("accountRole").textContent =
-        user.role || "Not available";
+  document.getElementById("accountName").textContent =
+    user.name || "Not available";
 
-      document.getElementById("accountUsername").textContent =
-        user.username || "Not available";
+  document.getElementById("accountRole").textContent =
+    user.role || "Not available";
 
-      document.getElementById("dashboardLink").href =
-        user.role === "Admin" ? "admin-dashboard.html" :
-        user.role === "Student" ? "student-dashboard.html" :
-        user.role === "Canteen" ? "canteen-dashboard.html" :
-        "wallet.html";
+  document.getElementById("accountUsername").textContent =
+    user.username || "Not available";
 
-      document.getElementById("message").textContent =
-        "Settings loaded successfully.";
-    }
-  </script>
+  const dashboard =
+    user.role === "Admin" ? "admin-dashboard.html" :
+    user.role === "Student" ? "student-dashboard.html" :
+    user.role === "Canteen" ? "canteen-dashboard.html" :
+    "wallet.html";
+
+  document.getElementById("dashboardLink").href = dashboard;
+  document.getElementById("quickDashboard").href = dashboard;
+  document.getElementById("backLink").href = dashboard;
+
+  document.getElementById("message").textContent =
+    "Settings loaded successfully.";
+}
+</script>
+
 </body>
 </html>

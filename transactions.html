@@ -2,210 +2,610 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Transactions</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Transactions</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #e8f0ff;
+  color: #1b2d4b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #10204a, #1b3d7d);
+  color: white;
+  padding: 28px 18px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  padding: 5px 12px 35px;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  color: #a9c5f5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.nav-link {
+  display: block;
+  color: #dce8ff;
+  text-decoration: none;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #3678d8;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: white;
+  color: #174579;
+  border: none;
+  padding: 9px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+  color: #142d52;
+  margin-bottom: 7px;
+}
+
+.page-heading p {
+  color: #71809b;
+  font-size: 14px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #d6e3f8;
+  box-shadow: 0 5px 18px rgba(30, 65, 120, 0.06);
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.card-heading h2 {
+  font-size: 19px;
+  color: #18365f;
+}
+
+.filter-area {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #425575;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd9ee;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #3678d8;
+}
+
+.load-btn {
+  background: #3678d8;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.load-btn:hover {
+  background: #2456ad;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2456ad;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+thead {
+  background: #edf4ff;
+}
+
+th {
+  color: #29466f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 15px 13px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #edf1f7;
+  font-size: 13px;
+  color: #52627c;
+}
+
+tbody tr:hover {
+  background: #f7faff;
+}
+
+.amount-credit {
+  color: #16845b;
+  font-weight: 700;
+}
+
+.amount-debit {
+  color: #d04444;
+  font-weight: 700;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #edf4ff;
+  color: #2456ad;
+}
+
+.status.success {
+  background: #e6f7ee;
+  color: #16845b;
+}
+
+.status.failed {
+  background: #fdecec;
+  color: #c33b3b;
+}
+
+.status.pending {
+  background: #fff4dc;
+  color: #a56a00;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #2456ad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 750px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .logo {
+    padding: 5px 8px 18px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .nav-link {
+    display: inline-block;
+    margin: 3px;
+  }
+
+  .topbar {
+    padding: 17px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Transactions</span>
-      <button id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <h1>Transaction History</h1>
-    <p id="message" role="status">Loading transactions…</p>
+<div class="layout">
 
-    <section class="card">
-      <div class="form-group" id="studentFilter">
-        <label for="studentId">Student ID (Admin only)</label>
-        <input id="studentId" type="text" placeholder="Enter student ID">
-        <button id="loadBtn" type="button">Load</button>
+  <aside class="sidebar">
+    <div class="logo">EduWallet</div>
+
+    <h3>Navigation</h3>
+
+    <a href="#" id="dashboardLink" class="nav-link">Dashboard</a>
+    <a href="transactions.html" class="nav-link active">Transactions</a>
+    <a href="notifications.html" class="nav-link">Notifications</a>
+    <a href="settings.html" class="nav-link">Settings</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h2>Transaction History</h2>
+
+      <div class="topbar-right">
+        <span id="userName">User</span>
+        <button id="logoutBtn" class="logout-btn" type="button">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="page-heading">
+        <h1>Transactions</h1>
+        <p>View and monitor your EduWallet transaction history.</p>
       </div>
 
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Student</th>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Method</th>
-              <th>Status</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody id="transactionRows">
-            <tr><td colspan="7">Loading…</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <section class="card">
+
+        <div class="card-heading">
+          <h2>All Transactions</h2>
+        </div>
+
+        <div id="studentFilter" class="filter-area" hidden>
+          <div class="form-group">
+            <label for="studentId">Student ID</label>
+            <input
+              id="studentId"
+              type="text"
+              placeholder="Enter student ID"
+            >
+          </div>
+
+          <button id="loadBtn" class="load-btn" type="button">
+            Load Transactions
+          </button>
+        </div>
+
+        <p id="message" class="message" role="status">
+          Loading transactions...
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Student</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody id="transactionRows">
+              <tr>
+                <td colspan="7">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <a href="index.html" id="backLink" class="back-link">
+        ← Back to Dashboard
+      </a>
+
     </section>
-
-    <p>
-      <a id="dashboardLink" href="index.html">Dashboard</a>
-      &nbsp; | &nbsp;
-      <a href="wallet.html">Wallet</a>
-      &nbsp; | &nbsp;
-      <a href="notifications.html">Notifications</a>
-    </p>
   </main>
+</div>
 
-  <script>
-    const API = "https://eduwallet-c8hd.onrender.com/api";
-    const token = sessionStorage.getItem("token");
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
 
-    let user = {};
-    try {
-      user = JSON.parse(sessionStorage.getItem("user") || "{}");
-    } catch {
-      user = {};
-    }
+let user = {};
 
-    const message = document.getElementById("message");
-    const rows = document.getElementById("transactionRows");
-    const studentIdInput = document.getElementById("studentId");
-    const loadBtn = document.getElementById("loadBtn");
-    const studentFilter = document.getElementById("studentFilter");
+try {
+  user = JSON.parse(sessionStorage.getItem("user") || "{}");
+} catch {
+  user = {};
+}
 
-    function showMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b42318" : "#18794e";
-    }
+const message = document.getElementById("message");
+const rows = document.getElementById("transactionRows");
+const studentIdInput = document.getElementById("studentId");
+const loadBtn = document.getElementById("loadBtn");
+const studentFilter = document.getElementById("studentFilter");
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-      window.location.href = "login.html";
-    });
+function showMessage(text, isError = false) {
+  message.textContent = text;
+  message.style.color = isError ? "#b42318" : "#2456ad";
+}
 
-    if (!token || !user.role) {
-      window.location.href = "login.html";
+function showEmptyRow(text) {
+  rows.replaceChildren();
+
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+
+  td.colSpan = 7;
+  td.textContent = text;
+
+  tr.appendChild(td);
+  rows.appendChild(tr);
+}
+
+function getStatusClass(status) {
+  const value = String(status || "").toLowerCase();
+
+  if (["success", "successful", "completed"].includes(value)) {
+    return "success";
+  }
+
+  if (["failed", "failure", "rejected"].includes(value)) {
+    return "failed";
+  }
+
+  if (["pending", "processing"].includes(value)) {
+    return "pending";
+  }
+
+  return "";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+});
+
+if (!token || !user.role) {
+  window.location.href = "login.html";
+} else {
+  document.getElementById("userName").textContent =
+    user.name || user.username || user.role;
+
+  const dashboard =
+    user.role === "Admin" ? "admin-dashboard.html" :
+    user.role === "Student" ? "student-dashboard.html" :
+    user.role === "Canteen" ? "canteen-dashboard.html" :
+    "wallet.html";
+
+  document.getElementById("dashboardLink").href = dashboard;
+  document.getElementById("backLink").href = dashboard;
+
+  if (user.role === "Admin") {
+    studentFilter.hidden = false;
+    loadTransactions("");
+  } else if (user.role === "Parent" || user.role === "Student") {
+    studentFilter.hidden = true;
+
+    if (user.studentId) {
+      loadTransactions(user.studentId);
     } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || user.role;
+      showMessage(
+        "Your account is not linked to a student record. Contact the administrator.",
+        true
+      );
+      showEmptyRow("Student account is not linked.");
+    }
+  } else if (user.role === "Canteen") {
+    studentFilter.hidden = true;
+    loadTransactions("");
+  } else {
+    showMessage("You do not have permission to view this page.", true);
+    showEmptyRow("Access denied.");
+  }
+}
 
-      document.getElementById("dashboardLink").href =
-        user.role === "Admin" ? "admin-dashboard.html" :
-        user.role === "Student" ? "student-dashboard.html" :
-        user.role === "Canteen" ? "canteen-dashboard.html" :
-        "wallet.html";
+async function loadTransactions(studentId) {
+  showEmptyRow("Loading...");
+  showMessage("Fetching transaction history...");
 
-      if (user.role === "Admin") {
-        studentFilter.hidden = false;
-        loadTransactions("");
-      } else if (user.role === "Parent" || user.role === "Student") {
-        studentFilter.hidden = true;
+  try {
+    const query = studentId
+      ? "?studentId=" + encodeURIComponent(studentId)
+      : "";
 
-        if (user.studentId) {
-          loadTransactions(user.studentId);
-        } else {
-          showMessage(
-            "Your account is not linked to a student record. Contact the administrator.",
-            true
-          );
-          showEmptyRow("Student account is not linked.");
-        }
-      } else if (user.role === "Canteen") {
-        // Canteen can view transactions; student filtering is hidden.
-        studentFilter.hidden = true;
-        loadTransactions("");
-      } else {
-        showMessage("You do not have permission to view this page.", true);
-        showEmptyRow("Access denied.");
+    const response = await fetch(API + "/transactions" + query, {
+      headers: {
+        "Authorization": "Bearer " + token
       }
-    }
-
-    function showEmptyRow(text) {
-      rows.replaceChildren();
-      const tr = document.createElement("tr");
-      const td = document.createElement("td");
-      td.colSpan = 7;
-      td.textContent = text;
-      tr.appendChild(td);
-      rows.appendChild(tr);
-    }
-
-    async function loadTransactions(studentId) {
-      showEmptyRow("Loading…");
-      showMessage("Fetching transaction history…");
-
-      try {
-        const query = studentId
-          ? "?studentId=" + encodeURIComponent(studentId)
-          : "";
-
-        const response = await fetch(API + "/transactions" + query, {
-          headers: {
-            "Authorization": "Bearer " + token
-          }
-        });
-
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-          throw new Error(data.message || "Could not load transactions.");
-        }
-
-        const transactions = Array.isArray(data)
-          ? data
-          : data.transactions;
-
-        if (!Array.isArray(transactions)) {
-          throw new Error("Unexpected transaction response.");
-        }
-
-        rows.replaceChildren();
-
-        if (transactions.length === 0) {
-          showEmptyRow("No transactions found.");
-          showMessage("No transactions recorded yet.");
-          return;
-        }
-
-        transactions.forEach((transaction) => {
-          const tr = document.createElement("tr");
-
-          const date = transaction.createdAt
-            ? new Date(transaction.createdAt).toLocaleString("en-IN")
-            : "—";
-
-          const values = [
-            date,
-            transaction.studentName || transaction.studentId || "—",
-            transaction.type || "—",
-            (transaction.type === "Debit" ? "−" : "+") +
-              "₹" + Number(transaction.amount || 0).toFixed(2),
-            transaction.paymentMethod || "—",
-            transaction.status || "—",
-            transaction.description || "—"
-          ];
-
-          values.forEach((value) => {
-            const td = document.createElement("td");
-            td.textContent = String(value);
-            tr.appendChild(td);
-          });
-
-          rows.appendChild(tr);
-        });
-
-        showMessage("Transaction history loaded.");
-      } catch (error) {
-        showEmptyRow(error.message);
-        showMessage(error.message, true);
-      }
-    }
-
-    loadBtn.addEventListener("click", () => {
-      if (user.role !== "Admin") return;
-      loadTransactions(studentIdInput.value.trim());
     });
-  </script>
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load transactions.");
+    }
+
+    const transactions = Array.isArray(data)
+      ? data
+      : data.transactions;
+
+    if (!Array.isArray(transactions)) {
+      throw new Error("Unexpected transaction response.");
+    }
+
+    rows.replaceChildren();
+
+    if (transactions.length === 0) {
+      showEmptyRow("No transactions found.");
+      showMessage("No transactions recorded yet.");
+      return;
+    }
+
+    transactions.forEach((transaction) => {
+      const tr = document.createElement("tr");
+
+      const date = transaction.createdAt
+        ? new Date(transaction.createdAt).toLocaleString("en-IN")
+        : "—";
+
+      const type = String(transaction.type || "—");
+      const isDebit = type.toLowerCase() === "debit";
+
+      const amount =
+        (isDebit ? "−" : "+") +
+        "₹" + Number(transaction.amount || 0).toFixed(2);
+
+      const values = [
+        date,
+        transaction.studentName || transaction.studentId || "—",
+        type,
+        amount,
+        transaction.paymentMethod || "—",
+        transaction.status || "—",
+        transaction.description || "—"
+      ];
+
+      values.forEach((value, index) => {
+        const td = document.createElement("td");
+
+        if (index === 3) {
+          td.className = isDebit ? "amount-debit" : "amount-credit";
+          td.textContent = value;
+        } else if (index === 5) {
+          const badge = document.createElement("span");
+          badge.className = "status " + getStatusClass(value);
+          badge.textContent = value;
+          td.appendChild(badge);
+        } else {
+          td.textContent = String(value);
+        }
+
+        tr.appendChild(td);
+      });
+
+      rows.appendChild(tr);
+    });
+
+    showMessage("Transaction history loaded.");
+
+  } catch (error) {
+    showEmptyRow(error.message);
+    showMessage(error.message, true);
+  }
+}
+
+loadBtn.addEventListener("click", () => {
+  if (user.role !== "Admin") return;
+  loadTransactions(studentIdInput.value.trim());
+});
+</script>
+
 </body>
 </html>

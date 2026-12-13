@@ -5,70 +5,380 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manage Students | EduWallet</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #e8f0ff;
+      color: #172554;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+      color: white;
+      padding: 18px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(16, 32, 74, 0.15);
+    }
+
+    .topbar h2 {
+      font-size: 22px;
+      letter-spacing: 0.4px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      border-radius: 8px;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #2456ad;
+      padding: 9px 18px;
+    }
+
+    .logout-btn:hover {
+      background: #dbeafe;
+    }
+
+    .container {
+      max-width: 1250px;
+      margin: 30px auto;
+      padding: 0 22px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #2456ad;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 23px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      color: #10204a;
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .page-heading p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d8e5fb;
+      border-radius: 13px;
+      padding: 25px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(36, 86, 173, 0.06);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      color: #10204a;
+    }
+
+    .card-description {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 19px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd9ef;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      color: #172554;
+      background: white;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #3678d8;
+      box-shadow: 0 0 0 3px rgba(54, 120, 216, 0.12);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .primary-btn {
+      background: linear-gradient(100deg, #2456ad, #3678d8);
+      color: white;
+      padding: 12px 20px;
+      font-size: 14px;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .secondary-btn {
+      background: #e8f0ff;
+      color: #2456ad;
+      border: 1px solid #c9dcfa;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .secondary-btn:hover:not(:disabled) {
+      background: #d8e7ff;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 17px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e1eaff;
+      border-radius: 9px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 800px;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    thead {
+      background: #f0f5ff;
+    }
+
+    th {
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      padding: 15px 14px;
+      white-space: nowrap;
+      border-bottom: 1px solid #dce7f8;
+    }
+
+    td {
+      padding: 14px;
+      font-size: 13px;
+      color: #475569;
+      border-bottom: 1px solid #edf2fa;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #f8faff;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #e8f0ff;
+      color: #2456ad;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 15px 18px;
+      }
+
+      .topbar h2 {
+        font-size: 19px;
+      }
+
+      .container {
+        margin: 23px auto;
+        padding: 0 15px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .card {
+        padding: 19px;
+      }
+
+      .page-heading h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="topbar">
     <h2>EduWallet — Manage Students</h2>
-    <button id="logoutBtn" class="btn" type="button">Logout</button>
+    <button id="logoutBtn" class="btn logout-btn" type="button">
+      Logout
+    </button>
   </header>
 
   <main class="container">
-    <p><a href="admin-dashboard.html">← Back to Admin Dashboard</a></p>
+
+    <a class="back-link" href="admin-dashboard.html">
+      ← Back to Admin Dashboard
+    </a>
+
+    <div class="page-heading">
+      <h1>Manage Students</h1>
+      <p>Add new students and manage their registered records.</p>
+    </div>
 
     <section class="card">
-      <h2>Add Student</h2>
+
+      <div class="card-header">
+        <div>
+          <h2>Add Student</h2>
+          <p class="card-description">
+            Enter the student's information to create a new student record.
+          </p>
+        </div>
+      </div>
 
       <form id="studentForm">
-        <label for="studentId">Student ID</label>
-        <input
-          id="studentId"
-          name="studentId"
-          required
-          maxlength="50"
-          placeholder="e.g. STU002"
-        >
 
-        <label for="name">Student Name</label>
-        <input
-          id="name"
-          name="name"
-          required
-          maxlength="100"
-          placeholder="Enter student name"
-        >
+        <div class="form-grid">
 
-        <label for="className">Class</label>
-        <input
-          id="className"
-          name="className"
-          required
-          maxlength="30"
-          placeholder="e.g. 8A"
-        >
+          <div class="form-group">
+            <label for="studentId">Student ID</label>
+            <input
+              id="studentId"
+              name="studentId"
+              required
+              maxlength="50"
+              placeholder="e.g. STU002"
+            >
+          </div>
 
-        <label for="parentName">Parent Name</label>
-        <input
-          id="parentName"
-          name="parentName"
-          maxlength="100"
-          placeholder="Enter parent name"
-        >
+          <div class="form-group">
+            <label for="name">Student Name</label>
+            <input
+              id="name"
+              name="name"
+              required
+              maxlength="100"
+              placeholder="Enter student name"
+            >
+          </div>
 
-        <button id="addStudentBtn" type="submit" class="btn">
+          <div class="form-group">
+            <label for="className">Class</label>
+            <input
+              id="className"
+              name="className"
+              required
+              maxlength="30"
+              placeholder="e.g. 8A"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="parentName">Parent Name</label>
+            <input
+              id="parentName"
+              name="parentName"
+              maxlength="100"
+              placeholder="Enter parent name"
+            >
+          </div>
+
+        </div>
+
+        <button id="addStudentBtn" type="submit" class="btn primary-btn">
           Add Student
         </button>
+
       </form>
 
       <p id="message" role="status" aria-live="polite"></p>
+
     </section>
 
     <section class="card">
-      <h2>Student Records</h2>
 
-      <button id="refreshBtn" class="btn" type="button">
-        Refresh Records
-      </button>
+      <div class="card-header">
+        <div>
+          <h2>Student Records</h2>
+          <p class="card-description">
+            View registered students, wallet balances and RFID card status.
+          </p>
+        </div>
+
+        <button id="refreshBtn" class="btn secondary-btn" type="button">
+          Refresh Records
+        </button>
+      </div>
 
       <div class="table-container">
         <table>
@@ -90,11 +400,13 @@
           </tbody>
         </table>
       </div>
+
     </section>
+
   </main>
 
   <script>
-   const API = "https://eduwallet-c8hd.onrender.com/api";
+    const API = "https://eduwallet-c8hd.onrender.com/api";
     const token = sessionStorage.getItem("token");
 
     let user = null;
@@ -196,8 +508,7 @@
             student.name,
             student.className,
             student.parentName || "—",
-            formatMoney(student.walletBalance),
-            student.cardStatus || "Unlinked"
+            formatMoney(student.walletBalance)
           ];
 
           values.forEach(value => {
@@ -206,11 +517,22 @@
             row.appendChild(cell);
           });
 
+          const statusCell = document.createElement("td");
+          const statusBadge = document.createElement("span");
+
+          statusBadge.className = "status-badge";
+          statusBadge.textContent = student.cardStatus || "Unlinked";
+
+          statusCell.appendChild(statusBadge);
+          row.appendChild(statusCell);
+
           table.appendChild(row);
         });
+
       } catch (error) {
         showTableMessage(error.message);
         console.error("Load students error:", error);
+
       } finally {
         refreshButton.disabled = false;
       }
@@ -228,6 +550,7 @@
 
       if (!student.studentId || !student.name || !student.className) {
         message.textContent = "Please fill in Student ID, Name and Class.";
+        message.style.color = "#b42318";
         return;
       }
 
@@ -241,13 +564,19 @@
           body: JSON.stringify(student)
         });
 
-        message.textContent = data.message || "Student added successfully.";
+        message.textContent =
+          data.message || "Student added successfully.";
+        message.style.color = "#18794e";
+
         form.reset();
 
         await loadStudents();
+
       } catch (error) {
         message.textContent = error.message;
+        message.style.color = "#b42318";
         console.error("Add student error:", error);
+
       } finally {
         addButton.disabled = false;
         addButton.textContent = "Add Student";
@@ -262,5 +591,6 @@
       window.location.replace("login.html");
     });
   </script>
+
 </body>
 </html>

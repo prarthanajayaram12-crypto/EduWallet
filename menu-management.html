@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Canteen</title>
+<link rel="stylesheet" href="canteen-common.css">
+</head>
+<body>
+<header class="ew-topbar">
+  <h2 class="ew-brand">EduWallet</h2>
+  <div class="ew-header-right"><span class="ew-user" id="userName">Canteen</span><button class="ew-logout" id="logoutBtn" type="button">Logout</button></div>
+</header>
+<div class="ew-layout">
+<aside class="ew-sidebar">
+  <p class="ew-sidebar-title">CANTEEN MENU</p>
+  <a class="ew-side-link " href="canteen-dashboard.html"><span class="ew-side-icon">⌂</span><span><strong>Overview</strong><small>Dashboard</small></span></a>
+  <a class="ew-side-link " href="canteen-payments.html"><span class="ew-side-icon">▣</span><span><strong>RFID Payment</strong><small>Process purchases</small></span></a>
+  <a class="ew-side-link active" href="menu-management.html"><span class="ew-side-icon">☷</span><span><strong>Menu Management</strong><small>Manage food items</small></span></a>
+  <a class="ew-side-link " href="demand-prediction.html"><span class="ew-side-icon">▥</span><span><strong>Demand Prediction</strong><small>View estimates</small></span></a>
+  <a class="ew-side-link" href="transactions.html"><span class="ew-side-icon">↕</span><span><strong>Transactions</strong><small>Payment history</small></span></a>
+  <a class="ew-side-link" href="notifications.html"><span class="ew-side-icon">♢</span><span><strong>Notifications</strong><small>Updates</small></span></a>
+</aside>
+<main class="ew-shell">
+
+<section class="ew-heading"><p class="ew-eyebrow">Canteen Staff Portal</p><h1>Menu Management</h1><p>Manage the food items served in your school canteen. No photographs are required.</p></section>
+<p id="menuMessage" class="ew-alert" role="status" aria-live="polite"></p>
+<div class="ew-menu-stats"><div class="ew-stat-card"><p>Total food items</p><h3 id="menuTotalCount">0</h3></div><div class="ew-stat-card"><p>Currently available</p><h3 id="menuAvailableCount">0</h3></div></div>
+<section class="ew-grid">
+<div class="ew-panel"><h2 id="menuFormHeading">Add Food Item</h2><p class="ew-panel-subtitle">Enter the details of the food item. Changes are saved to the database.</p>
+<form id="menuForm"><input type="hidden" id="menuItemId">
+<div class="ew-field-group"><label class="ew-field-label" for="menuName">Food Item Name</label><input class="ew-input" id="menuName" type="text" maxlength="60" placeholder="e.g. Veg Sandwich" required></div>
+<div class="ew-field-group"><label class="ew-field-label" for="menuCategory">Category</label><select class="ew-select" id="menuCategory" required><option value="">Choose category</option><option>Snacks</option><option>Meals</option><option>Drinks</option><option>Fruits</option><option>Bakery</option><option>Other</option></select></div>
+<div class="ew-field-group"><label class="ew-field-label" for="menuPrice">Price (₹)</label><input class="ew-input" id="menuPrice" type="number" min="0.01" step="0.01" placeholder="Enter actual price" required></div>
+<div class="ew-field-group"><label class="ew-field-label" for="menuDescription">Short Description (Optional)</label><input class="ew-input" id="menuDescription" type="text" maxlength="140" placeholder="Add a short description"></div>
+<label class="ew-checkbox-row"><input type="checkbox" id="menuAvailable" checked> Available for purchase</label>
+<div class="ew-menu-form-actions"><button class="ew-primary-btn" id="saveMenuBtn" type="submit">Add Food Item</button><button class="ew-secondary-btn" id="cancelEditBtn" type="button" hidden>Cancel Edit</button></div>
+<p id="formMessage" role="status" aria-live="polite"></p></form></div>
+<aside class="ew-panel"><h2>Keep Your Menu Updated</h2><p class="ew-panel-subtitle">Manage availability and prices as needed.</p><div class="ew-note"><strong>How it works</strong><p>Add food items with their actual prices. Edit them whenever the menu changes and mark unavailable items as Sold Out.</p></div><p class="ew-muted">Menu items are stored in MongoDB and remain available after refreshing or signing in from another device.</p><button class="ew-secondary-btn" id="reloadMenuBtn" type="button">↻ Refresh Menu</button></aside>
+</section>
+<h2 class="ew-section-heading">Food Items</h2><p class="ew-section-description">Edit, remove or update the availability of each menu item.</p>
+<div class="ew-menu-grid" id="menuGrid"><div class="ew-empty">Loading menu items...</div></div>
+
+<footer class="ew-footer">EduWallet · School Canteen Digital Wallet</footer>
+</main></div>
+<script>
+
+const menuForm=document.getElementById("menuForm"),menuGrid=document.getElementById("menuGrid");
+const formMessage=document.getElementById("formMessage"),menuMessage=document.getElementById("menuMessage");
+const saveMenuBtn=document.getElementById("saveMenuBtn"),cancelEditBtn=document.getElementById("cancelEditBtn");
+let menuItems=[],menuSaving=false;
+function money(value){return "₹"+Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function showMenuMessage(text,isError=false){menuMessage.textContent=text;menuMessage.className=isError?"ew-alert error":"ew-alert success";}
+function showFormMessage(text,isError=false){formMessage.textContent=text;formMessage.style.color=isError?"#b42318":"#18794e";}
+function categoryIcon(category){return ({Snacks:"🥪",Meals:"🍱",Drinks:"🥤",Fruits:"🍎",Bakery:"🥐",Other:"🍽️"})[category]||"🍽️";}
+function initializePage(){menuForm.addEventListener("submit",saveMenuItem);cancelEditBtn.addEventListener("click",resetMenuForm);document.getElementById("reloadMenuBtn").addEventListener("click",loadMenu);loadMenu();}
+async function loadMenu(){
+ menuGrid.replaceChildren();const loading=document.createElement("div");loading.className="ew-empty";loading.textContent="Loading menu items...";menuGrid.appendChild(loading);
+ try{const data=await apiRequest("/menu");menuItems=Array.isArray(data)?data:(data.menuItems||data.items||data.menu||[]);renderMenu();}
+ catch(error){menuItems=[];updateMenuCounts();menuGrid.replaceChildren();const box=document.createElement("div");box.className="ew-empty";box.textContent="Could not load the menu: "+error.message;menuGrid.appendChild(box);}
+}
+function updateMenuCounts(){document.getElementById("menuTotalCount").textContent=menuItems.length;document.getElementById("menuAvailableCount").textContent=menuItems.filter(item=>item.available).length;}
+function makeButton(text,className,action){const button=document.createElement("button");button.type="button";button.className=className;button.textContent=text;button.addEventListener("click",action);return button;}
+function renderMenu(){
+ menuGrid.replaceChildren();updateMenuCounts();
+ if(!menuItems.length){const empty=document.createElement("div");empty.className="ew-empty";empty.textContent="No food items have been added yet. Use the Add Food Item form to create your canteen menu.";menuGrid.appendChild(empty);return;}
+ menuItems.forEach(item=>{
+  const card=document.createElement("article");card.className="ew-menu-card";if(!item.available)card.classList.add("unavailable");
+  const top=document.createElement("div");top.className="ew-menu-top";
+  const icon=document.createElement("div");icon.className="ew-menu-icon";icon.textContent=categoryIcon(item.category);
+  const status=document.createElement("span");status.className=item.available?"ew-status available":"ew-status sold-out";status.textContent=item.available?"Available":"Sold Out";top.append(icon,status);
+  const category=document.createElement("span");category.className="ew-category";category.textContent=item.category;
+  const name=document.createElement("h3");name.textContent=item.name;
+  const description=document.createElement("p");description.className="ew-menu-description";description.textContent=item.description||"No description added.";
+  const price=document.createElement("p");price.className="ew-menu-price";price.textContent=money(item.price);
+  const actions=document.createElement("div");actions.className="ew-menu-actions";
+  actions.append(makeButton("Edit","ew-secondary-btn",()=>editMenuItem(item)),makeButton(item.available?"Mark Sold Out":"Make Available","ew-secondary-btn",()=>toggleAvailability(item)),makeButton("Remove","ew-danger-btn",()=>deleteMenuItem(item)));
+  card.append(top,category,name,description,price,actions);menuGrid.appendChild(card);
+ });
+}
+async function saveMenuItem(event){
+ event.preventDefault();if(menuSaving)return;
+ const id=document.getElementById("menuItemId").value,name=document.getElementById("menuName").value.trim(),category=document.getElementById("menuCategory").value,price=Number(document.getElementById("menuPrice").value),description=document.getElementById("menuDescription").value.trim(),available=document.getElementById("menuAvailable").checked;
+ if(!name||!category){showFormMessage("Enter the food name and category.",true);return;}
+ if(!Number.isFinite(price)||price<=0){showFormMessage("Enter a valid price greater than zero.",true);return;}
+ menuSaving=true;saveMenuBtn.disabled=true;saveMenuBtn.textContent="Saving...";
+ try{
+  await apiRequest(id?"/menu/"+encodeURIComponent(id):"/menu",{method:id?"PATCH":"POST",body:JSON.stringify({name,category,price,description,available})});
+  showMenuMessage(id?"Food item updated successfully.":"Food item added successfully.");resetMenuForm(false);await loadMenu();
+ }catch(error){showFormMessage(error.message,true);}
+ finally{menuSaving=false;saveMenuBtn.disabled=false;saveMenuBtn.textContent=document.getElementById("menuItemId").value?"Save Changes":"Add Food Item";}
+}
+function editMenuItem(item){
+ document.getElementById("menuItemId").value=item._id;document.getElementById("menuName").value=item.name;document.getElementById("menuCategory").value=item.category;document.getElementById("menuPrice").value=item.price;document.getElementById("menuDescription").value=item.description||"";document.getElementById("menuAvailable").checked=Boolean(item.available);
+ document.getElementById("menuFormHeading").textContent="Edit Food Item";saveMenuBtn.textContent="Save Changes";cancelEditBtn.hidden=false;showFormMessage("Editing "+item.name+".");
+ menuForm.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function resetMenuForm(clearMessage=true){menuForm.reset();document.getElementById("menuItemId").value="";document.getElementById("menuAvailable").checked=true;document.getElementById("menuFormHeading").textContent="Add Food Item";saveMenuBtn.textContent="Add Food Item";cancelEditBtn.hidden=true;if(clearMessage)showFormMessage("");}
+async function toggleAvailability(item){
+ try{await apiRequest("/menu/"+encodeURIComponent(item._id),{method:"PATCH",body:JSON.stringify({available:!item.available})});showMenuMessage(item.name+(item.available?" marked as sold out.":" marked as available."));await loadMenu();}
+ catch(error){showMenuMessage(error.message,true);}
+}
+async function deleteMenuItem(item){
+ if(!window.confirm("Remove "+item.name+" from the menu?"))return;
+ try{await apiRequest("/menu/"+encodeURIComponent(item._id),{method:"DELETE"});showMenuMessage("Food item removed successfully.");await loadMenu();}
+ catch(error){showMenuMessage(error.message,true);}
+}
+
+</script>
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
+let user = {};
+try { user = JSON.parse(sessionStorage.getItem("user") || "{}"); } catch { user = {}; }
+
+if (!token || !user.role) {
+  window.location.replace("login.html");
+} else if (user.role !== "Canteen") {
+  document.body.innerHTML = "<main style='padding:30px;color:#172554'><h2>Access denied</h2><p>This page is for canteen accounts only.</p><a href='login.html'>Return to login</a></main>";
+} else {
+  document.getElementById("userName").textContent = user.name || user.username || "Canteen";
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+  if (typeof initializePage === "function") initializePage();
+}
+
+async function apiRequest(path, options = {}) {
+  const headers = {"Authorization":"Bearer " + token, ...(options.headers || {})};
+  if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const response = await fetch(API + path, {...options, headers});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.message || data.error || "Request failed. Please try again.");
+  return data;
+}
+</script>
+</body>
+</html>

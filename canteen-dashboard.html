@@ -1,629 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Canteen Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f0f5fc;
-      color: #24344d;
-    }
-
-    .topbar {
-      background: #142d52;
-      color: white;
-      padding: 17px 35px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 12px rgba(15, 35, 65, 0.15);
-    }
-
-    .topbar h2 {
-      margin: 0;
-      font-size: 24px;
-      color: white;
-    }
-
-    .topbar > div {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    #userName {
-      font-size: 14px;
-      font-weight: 600;
-      color: #e4edfa;
-    }
-
-    #logoutBtn {
-      background: white;
-      color: #17365f;
-      border: none;
-      border-radius: 7px;
-      padding: 9px 18px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #logoutBtn:hover {
-      background: #dceaff;
-    }
-
-    .container {
-      max-width: 1150px;
-      width: 92%;
-      margin: 35px auto;
-    }
-
-    .page-heading {
-      margin-bottom: 25px;
-    }
-
-    .page-heading h1 {
-      color: #17365f;
-      font-size: 29px;
-      margin: 0 0 8px;
-    }
-
-    .page-heading p {
-      color: #687991;
-      margin: 0;
-      font-size: 14px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr 0.85fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #e0e9f5;
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 15px rgba(31, 58, 92, 0.05);
-    }
-
-    .card h2 {
-      color: #17365f;
-      font-size: 19px;
-      margin: 0 0 20px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid #e7edf5;
-    }
-
-    .card h3 {
-      color: #17365f;
-    }
-
-    .form-group {
-      margin-bottom: 17px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      color: #344a67;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid #d3deec;
-      border-radius: 7px;
-      outline: none;
-      font-size: 14px;
-      background: #fbfdff;
-      color: #24344d;
-    }
-
-    .form-group input:focus {
-      border-color: #3678c9;
-      box-shadow: 0 0 0 3px rgba(54, 120, 201, 0.12);
-    }
-
-    #payBtn,
-    #refreshDemandBtn {
-      background: #2466ad;
-      color: white;
-      border: none;
-      border-radius: 7px;
-      padding: 12px 20px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    #payBtn {
-      width: 100%;
-      margin-top: 5px;
-    }
-
-    #payBtn:hover,
-    #refreshDemandBtn:hover {
-      background: #174d89;
-    }
-
-    #payBtn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    #message {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0 0 18px;
-    }
-
-    .result-card {
-      background: #edf5ff;
-      border: 1px solid #d5e6fa;
-    }
-
-    .result-card h2 {
-      border-bottom-color: #d5e6fa;
-    }
-
-    .result-details {
-      display: grid;
-      gap: 12px;
-    }
-
-    .result-item {
-      background: white;
-      border: 1px solid #e0eaf7;
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 14px;
-      color: #435875;
-    }
-
-    #resultBalance {
-      margin: 0;
-      padding: 16px;
-      border-radius: 8px;
-      background: #dcecff;
-      color: #174d89;
-      font-size: 17px;
-    }
-
-    .demand-description {
-      color: #687991;
-      font-size: 14px;
-      line-height: 1.6;
-      margin: -5px 0 17px;
-    }
-
-    #demandMessage {
-      color: #526982;
-      font-size: 14px;
-      margin: 18px 0 12px;
-    }
-
-    #demandResults {
-      width: 100%;
-      overflow-x: auto;
-      margin-top: 15px;
-    }
-
-    #demandResults table {
-      width: 100%;
-      min-width: 650px;
-      border-collapse: collapse;
-      font-size: 13px;
-      background: white;
-    }
-
-    #demandResults th {
-      background: #e6f0fc;
-      color: #17365f;
-      font-weight: 600;
-      text-align: left;
-      padding: 13px 12px;
-      white-space: nowrap;
-    }
-
-    #demandResults td {
-      padding: 12px;
-      border-bottom: 1px solid #e9eef5;
-      color: #435875;
-    }
-
-    #demandResults tr:hover td {
-      background: #f5f9ff;
-    }
-
-    #demandNote {
-      color: #8492a5;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 16px;
-    }
-
-    .dashboard-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: 5px 0 35px;
-    }
-
-    .dashboard-links a {
-      display: inline-block;
-      background: white;
-      color: #2466ad;
-      text-decoration: none;
-      border: 1px solid #d5e3f3;
-      border-radius: 8px;
-      padding: 12px 17px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(31, 58, 92, 0.04);
-    }
-
-    .dashboard-links a:hover {
-      background: #e6f0fc;
-      border-color: #9fc1e9;
-    }
-
-    @media (max-width: 750px) {
-      .topbar {
-        padding: 15px 18px;
-      }
-
-      .topbar h2 {
-        font-size: 20px;
-      }
-
-      .topbar > div {
-        gap: 10px;
-      }
-
-      .container {
-        width: 94%;
-        margin: 25px auto;
-      }
-
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .page-heading h1 {
-        font-size: 24px;
-      }
-
-      .card {
-        padding: 19px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      #userName {
-        font-size: 12px;
-      }
-
-      #logoutBtn {
-        padding: 8px 12px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Canteen</title>
+<link rel="stylesheet" href="canteen-common.css">
 </head>
-
 <body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Canteen</span>
-      <button id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
+<header class="ew-topbar">
+  <h2 class="ew-brand">EduWallet</h2>
+  <div class="ew-header-right"><span class="ew-user" id="userName">Canteen</span><button class="ew-logout" id="logoutBtn" type="button">Logout</button></div>
+</header>
+<div class="ew-layout">
+<aside class="ew-sidebar">
+  <p class="ew-sidebar-title">CANTEEN MENU</p>
+  <a class="ew-side-link active" href="canteen-dashboard.html"><span class="ew-side-icon">⌂</span><span><strong>Overview</strong><small>Dashboard</small></span></a>
+  <a class="ew-side-link " href="canteen-payments.html"><span class="ew-side-icon">▣</span><span><strong>RFID Payment</strong><small>Process purchases</small></span></a>
+  <a class="ew-side-link " href="menu-management.html"><span class="ew-side-icon">☷</span><span><strong>Menu Management</strong><small>Manage food items</small></span></a>
+  <a class="ew-side-link " href="demand-prediction.html"><span class="ew-side-icon">▥</span><span><strong>Demand Prediction</strong><small>View estimates</small></span></a>
+  <a class="ew-side-link" href="transactions.html"><span class="ew-side-icon">↕</span><span><strong>Transactions</strong><small>Payment history</small></span></a>
+  <a class="ew-side-link" href="notifications.html"><span class="ew-side-icon">♢</span><span><strong>Notifications</strong><small>Updates</small></span></a>
+</aside>
+<main class="ew-shell">
 
-  <main class="container">
+<section class="ew-heading">
+<p class="ew-eyebrow">Canteen Staff Portal</p>
+<h1>Canteen Dashboard</h1>
+<p>Welcome to EduWallet. Choose a section below to manage canteen activities.</p>
+</section>
+<div class="ew-shortcuts">
+<a class="ew-shortcut" href="canteen-payments.html"><span class="ew-shortcut-icon">▣</span><h2>RFID Payments</h2><p>Scan a student's RFID card and process canteen purchases.</p></a>
+<a class="ew-shortcut" href="menu-management.html"><span class="ew-shortcut-icon">☷</span><h2>Menu Management</h2><p>Add, edit, remove food items and update availability.</p></a>
+<a class="ew-shortcut" href="demand-prediction.html"><span class="ew-shortcut-icon">▥</span><h2>Demand Prediction</h2><p>Review estimated demand from available purchase data.</p></a>
+<a class="ew-shortcut" href="transactions.html"><span class="ew-shortcut-icon">↕</span><h2>Transactions</h2><p>Open the transaction history page.</p></a>
+</div>
 
-    <div class="page-heading">
-      <h1>Canteen Dashboard</h1>
-      <p>Process student purchases and review estimated food demand.</p>
-    </div>
+<footer class="ew-footer">EduWallet · School Canteen Digital Wallet</footer>
+</main></div>
+<script>
+function initializePage() {}
+</script>
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
+let user = {};
+try { user = JSON.parse(sessionStorage.getItem("user") || "{}"); } catch { user = {}; }
 
-    <p id="message" role="status"></p>
+if (!token || !user.role) {
+  window.location.replace("login.html");
+} else if (user.role !== "Canteen") {
+  document.body.innerHTML = "<main style='padding:30px;color:#172554'><h2>Access denied</h2><p>This page is for canteen accounts only.</p><a href='login.html'>Return to login</a></main>";
+} else {
+  document.getElementById("userName").textContent = user.name || user.username || "Canteen";
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+  if (typeof initializePage === "function") initializePage();
+}
 
-    <div class="dashboard-grid">
-
-      <section class="card">
-        <h2>RFID Payment</h2>
-
-        <form id="paymentForm">
-          <div class="form-group">
-            <label for="rfidCardId">RFID Card ID</label>
-            <input id="rfidCardId" type="text"
-              placeholder="Scan or enter card ID"
-              autocomplete="off" required>
-          </div>
-
-          <div class="form-group">
-            <label for="amount">Purchase amount (₹)</label>
-            <input id="amount" type="number"
-              min="0.01" max="100000" step="0.01"
-              placeholder="Enter amount" required>
-          </div>
-
-          <div class="form-group">
-            <label for="description">Purchase description</label>
-            <input id="description" type="text"
-              maxlength="120" placeholder="e.g. Lunch">
-          </div>
-
-          <button id="payBtn" type="submit">Process Payment</button>
-        </form>
-      </section>
-
-      <section class="card result-card">
-        <h2>Payment Result</h2>
-
-        <div class="result-details">
-          <div class="result-item" id="resultStudent">
-            Student: —
-          </div>
-
-          <div class="result-item" id="resultAmount">
-            Amount paid: —
-          </div>
-
-          <h3 id="resultBalance">
-            Remaining balance: —
-          </h3>
-        </div>
-      </section>
-
-    </div>
-
-    <section class="card">
-      <h2>AI Canteen Demand Prediction</h2>
-
-      <p class="demand-description">
-        Estimated demand based on successful RFID purchases
-        recorded during the last seven days.
-      </p>
-
-      <button id="refreshDemandBtn" type="button">
-        Refresh Predictions
-      </button>
-
-      <p id="demandMessage" role="status">
-        Loading demand predictions...
-      </p>
-
-      <div id="demandResults"></div>
-
-      <p id="demandNote">
-        Estimates use recent purchase counts and may be limited
-        when little historical data is available.
-      </p>
-    </section>
-
-    <div class="dashboard-links">
-      <a href="transactions.html">Transaction History</a>
-      <a href="notifications.html">Notifications</a>
-    </div>
-
-  </main>
-
-  <script>
-    const API = "https://eduwallet-c8hd.onrender.com/api";
-    const token = sessionStorage.getItem("token");
-
-    let user = {};
-    try {
-      user = JSON.parse(sessionStorage.getItem("user") || "{}");
-    } catch {
-      user = {};
-    }
-
-    const form = document.getElementById("paymentForm");
-    const payBtn = document.getElementById("payBtn");
-    const message = document.getElementById("message");
-    const rfidInput = document.getElementById("rfidCardId");
-    const demandMessage = document.getElementById("demandMessage");
-    const demandResults = document.getElementById("demandResults");
-
-    function showMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b42318" : "#18794e";
-    }
-
-    function money(value) {
-      return "₹" + Number(value || 0).toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-      window.location.href = "login.html";
-    });
-
-    if (!token || !user.role) {
-      window.location.href = "login.html";
-    } else if (user.role !== "Canteen") {
-      document.body.innerHTML =
-        "<main class='container'><h2>Access denied</h2>" +
-        "<p>This page is for canteen accounts only.</p>" +
-        "<a href='login.html'>Return to login</a></main>";
-    } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || "Canteen";
-    }
-
-    // Process RFID payment
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-
-      if (!token || user.role !== "Canteen") {
-        showMessage("Please sign in with a canteen account.", true);
-        return;
-      }
-
-      const rfidCardId = document.getElementById("rfidCardId").value.trim();
-      const amount = Number(document.getElementById("amount").value);
-      const description =
-        document.getElementById("description").value.trim() ||
-        "Canteen purchase";
-
-      if (!rfidCardId) {
-        showMessage("Enter or scan an RFID card ID.", true);
-        return;
-      }
-
-      if (!Number.isFinite(amount) || amount <= 0 || amount > 100000) {
-        showMessage("Enter a valid purchase amount.", true);
-        return;
-      }
-
-      payBtn.disabled = true;
-      payBtn.textContent = "Processing...";
-      showMessage("Processing payment...");
-
-      try {
-        const response = await fetch(API + "/payments/rfid", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
-          },
-          body: JSON.stringify({ rfidCardId, amount, description })
-        });
-
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-          throw new Error(data.message || "Payment could not be completed.");
-        }
-
-        const payment = data.payment || {};
-
-        document.getElementById("resultStudent").textContent =
-          "Student: " + (payment.studentName || payment.studentId || "—");
-
-        document.getElementById("resultAmount").textContent =
-          "Amount paid: " + money(payment.amount);
-
-        document.getElementById("resultBalance").textContent =
-          "Remaining balance: " + money(payment.balance);
-
-        showMessage(data.message || "Payment successful.");
-        form.reset();
-        rfidInput.focus();
-
-        // Update predictions after a successful purchase
-        loadDemandPredictions();
-      } catch (error) {
-        showMessage(error.message, true);
-      } finally {
-        payBtn.disabled = false;
-        payBtn.textContent = "Process Payment";
-      }
-    });
-
-    // Load demand predictions from the backend
-    async function loadDemandPredictions() {
-      demandMessage.textContent = "Loading predictions...";
-      demandResults.replaceChildren();
-
-      try {
-        const response = await fetch(API + "/demand/prediction", {
-          headers: {
-            "Authorization": "Bearer " + token
-          }
-        });
-
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-          throw new Error(data.message || "Could not load predictions.");
-        }
-
-        if (!data.predictions || data.predictions.length === 0) {
-          demandMessage.textContent =
-            data.message || "No successful RFID purchases found yet.";
-          return;
-        }
-
-        demandMessage.textContent =
-          "Based on " + data.totalPurchases +
-          " successful RFID purchase(s) in the recorded history.";
-
-        const table = document.createElement("table");
-        const thead = document.createElement("thead");
-        const headerRow = document.createElement("tr");
-
-        ["Food item", "All-time orders", "Last 7 days",
-         "Estimated next week", "Demand"].forEach((label) => {
-          const th = document.createElement("th");
-          th.textContent = label;
-          headerRow.appendChild(th);
-        });
-
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
-
-        const tbody = document.createElement("tbody");
-
-        data.predictions.forEach((item) => {
-          const row = document.createElement("tr");
-
-          const values = [
-            item.item,
-            item.totalOrders,
-            item.recentOrders,
-            item.estimatedNextWeek,
-            item.demandLevel
-          ];
-
-          values.forEach((value) => {
-            const cell = document.createElement("td");
-            cell.textContent = String(value ?? "—");
-            row.appendChild(cell);
-          });
-
-          tbody.appendChild(row);
-        });
-
-        table.appendChild(tbody);
-        demandResults.appendChild(table);
-      } catch (error) {
-        demandMessage.textContent = error.message;
-      }
-    }
-
-    document.getElementById("refreshDemandBtn").addEventListener(
-      "click",
-      loadDemandPredictions
-    );
-
-    // Load predictions when the dashboard opens
-    if (token && user.role === "Canteen") {
-      loadDemandPredictions();
-    }
-  </script>
+async function apiRequest(path, options = {}) {
+  const headers = {"Authorization":"Bearer " + token, ...(options.headers || {})};
+  if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const response = await fetch(API + path, {...options, headers});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.message || data.error || "Request failed. Please try again.");
+  return data;
+}
+</script>
 </body>
 </html>

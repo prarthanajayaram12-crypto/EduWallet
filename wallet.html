@@ -4,79 +4,999 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Wallet</title>
+  <title>EduWallet | Parent Wallet</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.wallet-dashboard {
+      margin: 0;
+      background: #e8f0ff !important;
+      color: #172554;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* HEADER */
+    .ew-topbar {
+      min-height: 76px;
+      padding: 14px 30px;
+      background: linear-gradient(110deg, #10204a, #2456ad, #3678d8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .ew-brand {
+      margin: 0;
+      color: white;
+      font-size: 25px;
+      font-weight: 750;
+    }
+
+    .ew-header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ew-user {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ew-logout {
+      background: white;
+      color: #173c88;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ew-logout:hover {
+      background: #dce9ff;
+    }
+
+    /* PAGE LAYOUT */
+    .ew-layout {
+      display: flex;
+      align-items: stretch;
+      min-height: calc(100vh - 76px);
+      background: #e8f0ff;
+    }
+
+    /* LEFT SIDEBAR */
+    .ew-sidebar {
+      flex: 0 0 245px;
+      width: 245px;
+      min-height: calc(100vh - 76px);
+      padding: 28px 15px;
+      background: #10204a;
+    }
+
+    .ew-sidebar-title {
+      color: #afc5ef;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      padding: 0 12px;
+      margin: 0 0 22px;
+    }
+
+    .ew-side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      margin-bottom: 9px;
+      border-radius: 9px;
+      border-left: 3px solid transparent;
+      color: #e8f0ff;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .ew-side-link:hover {
+      background: #2456ad;
+      border-left-color: #8bb8ff;
+    }
+
+    .ew-side-icon {
+      width: 35px;
+      height: 35px;
+      flex: 0 0 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 18px;
+    }
+
+    .ew-side-link strong {
+      display: block;
+      font-size: 13px;
+      color: white;
+    }
+
+    .ew-side-link small {
+      display: block;
+      font-size: 11px;
+      color: #b9cbed;
+      margin-top: 4px;
+    }
+
+    /* MAIN CONTENT */
+    .ew-shell {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 34px;
+      background: #e8f0ff;
+    }
+
+    .ew-heading {
+      margin-bottom: 28px;
+    }
+
+    .ew-eyebrow {
+      color: #3475d2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .ew-heading h1 {
+      color: #142e64;
+      font-size: 29px;
+      font-weight: 750;
+      margin: 0 0 7px;
+    }
+
+    .ew-heading p {
+      color: #526b96;
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* STATUS MESSAGE */
+    .ew-alert {
+      padding: 12px 15px;
+      border-radius: 9px;
+      margin: 0 0 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ew-alert:empty {
+      display: none;
+    }
+
+    .ew-alert.is-success {
+      color: #18794e !important;
+      background: #e9f7ef;
+      border: 1px solid #c7ead5;
+    }
+
+    .ew-alert.is-error {
+      color: #b42318 !important;
+      background: #fff0f0;
+      border: 1px solid #f2cccc;
+    }
+
+    /* WALLET OVERVIEW */
+    .ew-overview {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .ew-balance-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 245px;
+      padding: 27px 30px;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #10204a, #2456ad, #3678d8);
+      color: white;
+      box-shadow: 0 6px 18px rgba(31, 70, 135, 0.13);
+    }
+
+    .ew-balance-card::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      right: -85px;
+      top: -105px;
+    }
+
+    .ew-balance-top,
+    .ew-balance-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ew-balance-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ew-wallet-label {
+      color: #d9e5ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    .ew-wallet-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 21px;
+    }
+
+    .ew-balance-caption {
+      margin: 27px 0 4px;
+      color: #d9e5ff;
+      font-size: 14px;
+    }
+
+    .ew-balance-value {
+      margin: 0;
+      color: white;
+      font-size: clamp(32px, 5vw, 43px);
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    .ew-balance-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 24px;
+      padding-top: 17px;
+    }
+
+    .ew-detail-label {
+      color: #c7d8f7;
+      font-size: 12px;
+      margin: 0 0 5px;
+    }
+
+    .ew-detail-value {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* WHITE SECTION CARDS */
+    .ew-panel {
+      min-width: 0;
+      padding: 25px;
+      background: #ffffff;
+      border: 1px solid #cbdcf7;
+      border-left: 5px solid #3678d8;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(31, 70, 135, 0.07);
+    }
+
+    .ew-panel h2 {
+      margin: 0 0 7px;
+      color: #173c80;
+      font-size: 19px;
+      font-weight: 750;
+    }
+
+    .ew-panel-subtitle {
+      color: #667da3;
+      font-size: 13px;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    /* INPUTS */
+    .ew-field-label {
+      display: block;
+      color: #24477f;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .ew-input,
+    .ew-select {
+      display: block;
+      width: 100%;
+      min-height: 45px;
+      padding: 12px 13px;
+      border: 1px solid #b9ccec;
+      border-radius: 8px;
+      background: #f5f8ff;
+      color: #172554;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ew-input:focus,
+    .ew-select:focus {
+      border-color: #3475d2;
+      box-shadow: 0 0 0 3px rgba(52, 117, 210, 0.12);
+    }
+
+    .ew-input[readonly] {
+      background: #edf2fc;
+      color: #526b96;
+    }
+
+    /* BUTTONS */
+    .ew-primary-btn {
+      min-height: 44px;
+      padding: 12px 20px;
+      background: linear-gradient(110deg, #214b9b, #3678d8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ew-primary-btn:hover {
+      background: #173c80;
+    }
+
+    .ew-primary-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .ew-load-button {
+      width: 100%;
+      margin-top: 13px;
+    }
+
+    /* SECTION HEADINGS */
+    .ew-limits-heading,
+    .ew-section-heading {
+      color: #173c80;
+      font-size: 19px;
+      font-weight: 750;
+      margin: 28px 0 16px;
+    }
+
+    /* SPENDING LIMIT CARDS */
+    .ew-limits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .ew-limit-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+      min-height: 125px;
+      padding: 23px;
+      background: linear-gradient(140deg, #ffffff, #e1ecff);
+      border: 1px solid #c3d7f8;
+      border-top: 5px solid #3475d2;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(31, 70, 135, 0.09);
+    }
+
+    .ew-limit-icon {
+      flex: 0 0 45px;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #dce9ff;
+      color: #2456ad;
+      font-size: 21px;
+    }
+
+    .ew-limit-label {
+      color: #46618e;
+      font-size: 13px;
+      font-weight: 650;
+      margin: 0 0 7px;
+    }
+
+    .ew-limit-value {
+      color: #17499c;
+      font-size: 25px;
+      font-weight: 750;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* ADD MONEY */
+    .ew-action-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ew-topup-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .ew-form-group {
+      min-width: 0;
+    }
+
+    .ew-quick-label {
+      display: block;
+      color: #46618e;
+      font-size: 12px;
+      font-weight: 650;
+      margin: 13px 0 9px;
+    }
+
+    .ew-quick-amounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ew-quick-btn {
+      border: 1px solid #b9d0f5;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e9f1ff, #d5e5ff);
+      padding: 8px 14px;
+      color: #173c80;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ew-quick-btn:hover {
+      background: #c8dcff;
+      border-color: #6b9de8;
+    }
+
+    .ew-add-btn {
+      width: 100%;
+      min-height: 48px;
+    }
+
+    .ew-payment-note {
+      color: #7185a6;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 12px 0 0;
+    }
+
+    /* PAYMENT INFORMATION */
+    .ew-info-panel {
+      padding: 24px;
+      background: #eaf2ff;
+      border: 1px solid #c6d9f8;
+      border-radius: 10px;
+    }
+
+    .ew-info-icon {
+      width: 41px;
+      height: 41px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: white;
+      color: #3265b3;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .ew-info-panel h3 {
+      margin: 0 0 8px;
+      color: #173c80;
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .ew-info-panel p {
+      color: #536d99;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* FOOTER */
+    .ew-footer {
+      text-align: center;
+      color: #7185a6;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    /* TABLET */
+    @media (max-width: 1050px) {
+      .ew-overview,
+      .ew-action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ew-sidebar {
+        flex-basis: 215px;
+        width: 215px;
+      }
+    }
+
+    /* SMALL SCREENS */
+    @media (max-width: 700px) {
+      .ew-layout {
+        display: block;
+      }
+
+      .ew-sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ew-sidebar-title {
+        display: none;
+      }
+
+      .ew-side-link {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 6px;
+        margin: 0;
+        gap: 6px;
+      }
+
+      .ew-side-link small {
+        display: none;
+      }
+
+      .ew-side-link strong {
+        font-size: 11px;
+      }
+
+      .ew-side-icon {
+        width: 29px;
+        height: 29px;
+        flex-basis: 29px;
+      }
+
+      .ew-shell {
+        padding: 24px 18px;
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 480px) {
+      .ew-topbar {
+        padding: 13px 14px;
+      }
+
+      .ew-brand {
+        font-size: 21px;
+      }
+
+      .ew-header-right {
+        gap: 9px;
+      }
+
+      .ew-user {
+        max-width: 95px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
+      }
+
+      .ew-logout {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .ew-shell {
+        padding: 20px 13px;
+      }
+
+      .ew-heading h1 {
+        font-size: 24px;
+      }
+
+      .ew-panel {
+        padding: 19px 14px;
+      }
+
+      .ew-limits-grid {
+        gap: 10px;
+      }
+
+      .ew-limit-card {
+        padding: 15px 11px;
+        gap: 9px;
+      }
+
+      .ew-limit-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 17px;
+      }
+
+      .ew-limit-value {
+        font-size: 19px;
+      }
+
+      .ew-limit-label {
+        font-size: 11px;
+      }
+
+      .ew-balance-card {
+        padding: 21px;
+      }
+
+      .ew-balance-value {
+        font-size: 34px;
+      }
+
+      .ew-side-link {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Wallet</span>
-      <button id="logoutBtn" type="button">Logout</button>
+
+<body class="wallet-dashboard">
+
+  <!-- TOP HEADER -->
+  <header class="ew-topbar">
+    <h2 class="ew-brand">EduWallet</h2>
+
+    <div class="ew-header-right">
+      <span class="ew-user" id="userName">Wallet</span>
+
+      <button class="ew-logout" id="logoutBtn" type="button">
+        Logout
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <h1>My Wallet</h1>
-    <p id="message" role="status"></p>
+  <!-- SIDEBAR + MAIN CONTENT -->
+  <div class="ew-layout">
 
-    <section class="card">
-      <label for="studentId">Student ID</label>
-      <div class="form-group">
-        <input id="studentId" type="text" placeholder="Enter student ID">
-        <button id="loadWalletBtn" type="button">Load Wallet</button>
-      </div>
+    <!-- LEFT SIDEBAR -->
+    <aside class="ew-sidebar">
 
-      <h3 id="studentName">Student wallet</h3>
-      <p>Available balance</p>
-      <h1 id="balance">₹—</h1>
+      <p class="ew-sidebar-title">WALLET MENU</p>
 
-      <p>Daily limit: <strong id="dailyLimit">—</strong></p>
-      <p>Weekly limit: <strong id="weeklyLimit">—</strong></p>
-    </section>
+      <a class="ew-side-link" href="transactions.html">
+        <span class="ew-side-icon">↕</span>
+        <span>
+          <strong>Transactions</strong>
+          <small>View wallet activity</small>
+        </span>
+      </a>
 
-    <section class="card" id="topupSection">
-      <h2>Add Money</h2>
+      <a class="ew-side-link" href="spending-limits.html">
+        <span class="ew-side-icon">◎</span>
+        <span>
+          <strong>Spending Limits</strong>
+          <small>Manage spending limits</small>
+        </span>
+      </a>
 
-      <form id="topupForm">
-        <div class="form-group">
-          <label for="amount">Amount (₹)</label>
-          <input id="amount" type="number" min="1" max="50000"
-                 step="0.01" placeholder="Enter amount" required>
+      <a
+        class="ew-side-link"
+        id="dashboardLink"
+        href="index.html"
+      >
+        <span class="ew-side-icon">⌂</span>
+        <span>
+          <strong>Dashboard</strong>
+          <small>Return to dashboard</small>
+        </span>
+      </a>
+
+    </aside>
+
+    <!-- MAIN WALLET CONTENT -->
+    <main class="ew-shell">
+
+      <section class="ew-heading">
+        <p class="ew-eyebrow">Parent Portal</p>
+        <h1>My Wallet</h1>
+        <p>Manage your child's wallet and keep track of their spending.</p>
+      </section>
+
+      <p
+        id="message"
+        class="ew-alert"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <!-- WALLET OVERVIEW -->
+      <section class="ew-overview">
+
+        <!-- BALANCE CARD -->
+        <div class="ew-balance-card">
+
+          <div class="ew-balance-top">
+            <span class="ew-wallet-label">STUDENT WALLET</span>
+            <div class="ew-wallet-icon" aria-hidden="true">▣</div>
+          </div>
+
+          <p class="ew-balance-caption">Available balance</p>
+          <h2 class="ew-balance-value" id="balance">₹—</h2>
+
+          <div class="ew-balance-bottom">
+
+            <div>
+              <p class="ew-detail-label">Student name</p>
+              <p class="ew-detail-value" id="studentName">
+                Student wallet
+              </p>
+            </div>
+
+            <div>
+              <p class="ew-detail-label">Wallet type</p>
+              <p class="ew-detail-value">EduWallet</p>
+            </div>
+
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="paymentMethod">Payment method</label>
-          <select id="paymentMethod" required>
-            <option value="Online">Online (Razorpay Test Mode)</option>
-            <option value="Cash">Cash</option>
-            <option value="Other">Other</option>
-          </select>
+        <!-- STUDENT ACCOUNT -->
+        <section class="ew-panel">
+
+          <h2>Student Account</h2>
+
+          <p class="ew-panel-subtitle">
+            View the student account linked to this wallet.
+          </p>
+
+          <label class="ew-field-label" for="studentId">
+            Student ID
+          </label>
+
+          <input
+            class="ew-input"
+            id="studentId"
+            type="text"
+            placeholder="Enter student ID"
+          >
+
+          <button
+            class="ew-primary-btn ew-load-button"
+            id="loadWalletBtn"
+            type="button"
+          >
+            Load Wallet
+          </button>
+
+        </section>
+
+      </section>
+
+      <!-- SPENDING LIMITS -->
+      <h2 class="ew-limits-heading">Spending Limits</h2>
+
+      <section class="ew-limits-grid">
+
+        <div class="ew-limit-card">
+
+          <div class="ew-limit-icon" aria-hidden="true">◷</div>
+
+          <div>
+            <p class="ew-limit-label">Daily spending limit</p>
+            <p class="ew-limit-value" id="dailyLimit">—</p>
+          </div>
+
         </div>
 
-        <button id="topupBtn" type="submit">Add Money</button>
-      </form>
+        <div class="ew-limit-card">
 
-      <p class="muted" id="paymentNote">
-        Online payments use Razorpay Test Mode. No real money should be used.
-      </p>
-    </section>
+          <div class="ew-limit-icon" aria-hidden="true">▦</div>
 
-    <p>
-      <a id="dashboardLink" href="index.html">Back to Dashboard</a>
-      &nbsp; | &nbsp;
-      <a href="transactions.html">Transactions</a>
-      &nbsp; | &nbsp;
-      <a href="spending-limits.html">Spending Limits</a>
-    </p>
-  </main>
+          <div>
+            <p class="ew-limit-label">Weekly spending limit</p>
+            <p class="ew-limit-value" id="weeklyLimit">—</p>
+          </div>
 
+        </div>
+
+      </section>
+
+      <!-- ADD MONEY -->
+      <section id="topupSection">
+
+        <h2 class="ew-section-heading">Wallet Recharge</h2>
+
+        <div class="ew-action-grid">
+
+          <!-- TOP-UP FORM -->
+          <div class="ew-panel">
+
+            <h2>Add Money</h2>
+
+            <p class="ew-panel-subtitle">
+              Add money to your child's school wallet.
+            </p>
+
+            <form id="topupForm" class="ew-topup-form">
+
+              <div class="ew-form-group">
+
+                <label class="ew-field-label" for="amount">
+                  Amount (₹)
+                </label>
+
+                <input
+                  class="ew-input"
+                  id="amount"
+                  type="number"
+                  min="1"
+                  max="50000"
+                  step="0.01"
+                  placeholder="Enter amount"
+                  required
+                >
+
+                <span class="ew-quick-label">
+                  Quick select amount
+                </span>
+
+                <div class="ew-quick-amounts">
+
+                  <button
+                    class="ew-quick-btn"
+                    type="button"
+                    data-amount="100"
+                  >
+                    ₹100
+                  </button>
+
+                  <button
+                    class="ew-quick-btn"
+                    type="button"
+                    data-amount="200"
+                  >
+                    ₹200
+                  </button>
+
+                  <button
+                    class="ew-quick-btn"
+                    type="button"
+                    data-amount="500"
+                  >
+                    ₹500
+                  </button>
+
+                  <button
+                    class="ew-quick-btn"
+                    type="button"
+                    data-amount="1000"
+                  >
+                    ₹1000
+                  </button>
+
+                </div>
+
+              </div>
+
+              <div class="ew-form-group">
+
+                <label class="ew-field-label" for="paymentMethod">
+                  Payment Method
+                </label>
+
+                <select
+                  class="ew-select"
+                  id="paymentMethod"
+                  required
+                >
+                  <option value="Online">
+                    Online (Razorpay Test Mode)
+                  </option>
+
+                  <option value="Cash">Cash</option>
+                  <option value="Other">Other</option>
+                </select>
+
+              </div>
+
+              <button
+                class="ew-primary-btn ew-add-btn"
+                id="topupBtn"
+                type="submit"
+              >
+                Add Money to Wallet
+              </button>
+
+            </form>
+
+            <p class="ew-payment-note" id="paymentNote">
+              Online payments use Razorpay Test Mode.
+              No real money should be used.
+            </p>
+
+          </div>
+
+          <!-- PAYMENT INFORMATION -->
+          <aside class="ew-info-panel">
+
+            <div class="ew-info-icon" aria-hidden="true">ⓘ</div>
+
+            <h3>Wallet Recharge</h3>
+
+            <p>
+              Add money to your child's wallet using the available
+              payment methods. The wallet balance will refresh
+              after a successful recharge.
+            </p>
+
+            <p class="ew-payment-note">
+              Online payments are currently configured for
+              Razorpay Test Mode. Cash and Other payments are
+              recorded through the existing system.
+            </p>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+      <footer class="ew-footer">
+        EduWallet · School Canteen Digital Wallet
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- EXISTING WALLET AND PAYMENT JAVASCRIPT -->
   <script>
-   const API = "https://eduwallet-c8hd.onrender.com/api";
+    const API = "https://eduwallet-c8hd.onrender.com/api";
     const token = sessionStorage.getItem("token");
 
     let user = {};
+
     try {
       user = JSON.parse(sessionStorage.getItem("user") || "{}");
     } catch {
@@ -96,7 +1016,10 @@
 
     function showMessage(text, isError = false) {
       message.textContent = text;
-      message.style.color = isError ? "#b42318" : "#18794e";
+
+      message.className = isError
+        ? "ew-alert is-error"
+        : "ew-alert is-success";
     }
 
     function money(value) {
@@ -115,15 +1038,23 @@
     document.getElementById("logoutBtn").addEventListener("click", logout);
 
     if (!token || !user.role) {
+
       window.location.href = "login.html";
+
     } else if (!["Admin", "Parent", "Student"].includes(user.role)) {
+
       document.body.innerHTML =
-        "<main class='container'><h2>Access denied</h2>" +
+        "<main class='ew-shell'><section class='ew-panel'>" +
+        "<h2>Access denied</h2>" +
         "<p>This account cannot access the wallet page.</p>" +
-        "<a href='login.html'>Return to login</a></main>";
+        "<a href='login.html'>Return to login</a>" +
+        "</section></main>";
+
     } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || user.role;
+
+      const displayName = user.name || user.username || user.role;
+
+      document.getElementById("userName").textContent = displayName;
 
       document.getElementById("dashboardLink").href =
         user.role === "Admin" ? "admin-dashboard.html" :
@@ -135,29 +1066,49 @@
       }
 
       if (user.role !== "Admin") {
+
         studentIdInput.value = user.studentId || "";
         studentIdInput.readOnly = true;
         loadWalletBtn.hidden = true;
 
         if (!user.studentId) {
+
           showMessage(
             "Your account is not linked to a student record. Ask the administrator to link it.",
             true
           );
+
         } else {
+
           loadWallet(user.studentId);
+
         }
       }
     }
 
+    // QUICK AMOUNT SELECTION
+    document.querySelectorAll(".ew-quick-btn").forEach((button) => {
+
+      button.addEventListener("click", () => {
+        document.getElementById("amount").value =
+          button.dataset.amount;
+      });
+
+    });
+
+    // PAYMENT METHOD MESSAGE
     paymentMethodInput.addEventListener("change", () => {
+
       paymentNote.textContent =
         paymentMethodInput.value === "Online"
           ? "Razorpay Test Mode is used. Do not use real money."
           : "Cash and Other are recorded directly by the system.";
+
     });
 
+    // API REQUEST
     async function apiRequest(path, options = {}) {
+
       const response = await fetch(API + path, {
         ...options,
         headers: {
@@ -170,13 +1121,17 @@
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(data.message || "Request failed. Please try again.");
+        throw new Error(
+          data.message || "Request failed. Please try again."
+        );
       }
 
       return data;
     }
 
+    // LOAD WALLET
     async function loadWallet(id) {
+
       const studentId = String(id || "").trim();
 
       if (!studentId) {
@@ -187,6 +1142,7 @@
       showMessage("Loading wallet…");
 
       try {
+
         const data = await apiRequest(
           "/wallet/" + encodeURIComponent(studentId)
         );
@@ -205,14 +1161,22 @@
         document.getElementById("weeklyLimit").textContent =
           money(wallet.weeklyLimit);
 
-        studentIdInput.value = wallet.studentId || studentId;
+        studentIdInput.value =
+          wallet.studentId || studentId;
+
         showMessage("Wallet loaded successfully.");
+
       } catch (error) {
-        document.getElementById("studentName").textContent = "Student wallet";
+
+        document.getElementById("studentName").textContent =
+          "Student wallet";
+
         document.getElementById("balance").textContent = "₹—";
         document.getElementById("dailyLimit").textContent = "—";
         document.getElementById("weeklyLimit").textContent = "—";
+
         showMessage(error.message, true);
+
       }
     }
 
@@ -220,28 +1184,36 @@
       loadWallet(studentIdInput.value);
     });
 
-    // Razorpay online payment
+    // RAZORPAY ONLINE PAYMENT
     async function startOnlinePayment(studentId, amount) {
+
       if (typeof window.Razorpay !== "function") {
         throw new Error(
           "Razorpay Checkout could not load. Check your internet connection and refresh."
         );
       }
 
-      // Ask the backend to create an order first.
       const orderData = await apiRequest("/razorpay/create-order", {
         method: "POST",
         body: JSON.stringify({ studentId, amount })
       });
 
-      if (!orderData.success || !orderData.orderId || !orderData.keyId) {
-        throw new Error(orderData.message || "Could not create payment order.");
+      if (
+        !orderData.success ||
+        !orderData.orderId ||
+        !orderData.keyId
+      ) {
+        throw new Error(
+          orderData.message || "Could not create payment order."
+        );
       }
 
       return new Promise((resolve, reject) => {
+
         let finished = false;
 
         const checkout = new window.Razorpay({
+
           key: orderData.keyId,
           amount: orderData.amount,
           currency: orderData.currency || "INR",
@@ -250,10 +1222,11 @@
           order_id: orderData.orderId,
 
           handler: async function (response) {
+
             try {
+
               showMessage("Verifying payment securely…");
 
-              // Never credit the wallet directly from the browser.
               const verification = await apiRequest(
                 "/razorpay/verify-payment",
                 {
@@ -274,43 +1247,60 @@
 
               finished = true;
               resolve(verification);
+
             } catch (error) {
+
               finished = true;
+
               reject(new Error(
-                "Payment verification needs attention: " + error.message +
+                "Payment verification needs attention: " +
+                error.message +
                 ". Check the wallet and payment status before retrying."
               ));
+
             }
           },
 
           modal: {
             ondismiss: function () {
+
               if (!finished) {
                 finished = true;
-                reject(new Error("Payment window closed. No wallet credit was confirmed."));
+
+                reject(new Error(
+                  "Payment window closed. No wallet credit was confirmed."
+                ));
               }
+
             }
           },
 
           theme: {
-            color: "#2563eb"
+            color: "#2456ad"
           }
+
         });
 
         checkout.on("payment.failed", function (response) {
+
           if (!finished) {
             finished = true;
+
             reject(new Error(
               response.error?.description || "Test payment failed."
             ));
           }
+
         });
 
         checkout.open();
+
       });
     }
 
+    // ADD MONEY FORM
     topupForm.addEventListener("submit", async (event) => {
+
       event.preventDefault();
 
       if (!["Admin", "Parent"].includes(user.role)) {
@@ -329,8 +1319,15 @@
         return;
       }
 
-      if (!Number.isFinite(amount) || amount < 1 || amount > 50000) {
-        showMessage("Enter an amount between ₹1 and ₹50,000.", true);
+      if (
+        !Number.isFinite(amount) ||
+        amount < 1 ||
+        amount > 50000
+      ) {
+        showMessage(
+          "Enter an amount between ₹1 and ₹50,000.",
+          true
+        );
         return;
       }
 
@@ -339,34 +1336,54 @@
       topupBtn.textContent = "Processing…";
 
       try {
+
         if (paymentMethod === "Online") {
+
           const result = await startOnlinePayment(studentId, amount);
 
           document.getElementById("amount").value = "";
+
           await loadWallet(studentId);
 
           showMessage(
-            result.message || "Payment verified and wallet credited successfully."
+            result.message ||
+            "Payment verified and wallet credited successfully."
           );
+
         } else {
-          // Cash and Other use the existing top-up route.
+
           const result = await apiRequest("/wallet/topup", {
             method: "POST",
-            body: JSON.stringify({ studentId, amount, paymentMethod })
+            body: JSON.stringify({
+              studentId,
+              amount,
+              paymentMethod
+            })
           });
 
           document.getElementById("amount").value = "";
+
           await loadWallet(studentId);
-          showMessage(result.message || "Money added successfully.");
+
+          showMessage(
+            result.message || "Money added successfully."
+          );
+
         }
+
       } catch (error) {
+
         showMessage(error.message, true);
+
       } finally {
+
         paymentInProgress = false;
         topupBtn.disabled = false;
-        topupBtn.textContent = "Add Money";
+        topupBtn.textContent = "Add Money to Wallet";
+
       }
     });
   </script>
+
 </body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Canteen</title>
+<link rel="stylesheet" href="canteen-common.css">
+</head>
+<body>
+<header class="ew-topbar">
+  <h2 class="ew-brand">EduWallet</h2>
+  <div class="ew-header-right"><span class="ew-user" id="userName">Canteen</span><button class="ew-logout" id="logoutBtn" type="button">Logout</button></div>
+</header>
+<div class="ew-layout">
+<aside class="ew-sidebar">
+  <p class="ew-sidebar-title">CANTEEN MENU</p>
+  <a class="ew-side-link " href="canteen-dashboard.html"><span class="ew-side-icon">⌂</span><span><strong>Overview</strong><small>Dashboard</small></span></a>
+  <a class="ew-side-link active" href="canteen-payments.html"><span class="ew-side-icon">▣</span><span><strong>RFID Payment</strong><small>Process purchases</small></span></a>
+  <a class="ew-side-link " href="menu-management.html"><span class="ew-side-icon">☷</span><span><strong>Menu Management</strong><small>Manage food items</small></span></a>
+  <a class="ew-side-link " href="demand-prediction.html"><span class="ew-side-icon">▥</span><span><strong>Demand Prediction</strong><small>View estimates</small></span></a>
+  <a class="ew-side-link" href="transactions.html"><span class="ew-side-icon">↕</span><span><strong>Transactions</strong><small>Payment history</small></span></a>
+  <a class="ew-side-link" href="notifications.html"><span class="ew-side-icon">♢</span><span><strong>Notifications</strong><small>Updates</small></span></a>
+</aside>
+<main class="ew-shell">
+
+<section class="ew-heading"><p class="ew-eyebrow">Canteen Staff Portal</p><h1>RFID Payments</h1><p>Scan the student's RFID card and enter the purchase details.</p></section>
+<p id="message" class="ew-alert" role="status" aria-live="polite"></p>
+<section class="ew-grid">
+<div class="ew-panel"><h2>RFID Payment Station</h2><p class="ew-panel-subtitle">Enter or scan the registered RFID card ID to process a student purchase.</p>
+<div class="ew-note">Verify the purchase amount and description before processing the payment.</div>
+<form id="paymentForm">
+<div class="ew-field-group"><label class="ew-field-label" for="rfidCardId">RFID Card ID</label><input class="ew-input" id="rfidCardId" type="text" placeholder="Scan or enter card ID" autocomplete="off" required></div>
+<div class="ew-field-group"><label class="ew-field-label" for="amount">Purchase Amount (₹)</label><input class="ew-input" id="amount" type="number" min="0.01" step="0.01" placeholder="Enter purchase amount" required></div>
+<div class="ew-field-group"><label class="ew-field-label" for="description">Purchase Description</label><input class="ew-input" id="description" type="text" maxlength="120" placeholder="Enter purchase description"></div>
+<button id="payBtn" class="ew-primary-btn ew-pay-btn" type="submit">Process RFID Payment</button>
+</form></div>
+<section class="ew-panel"><h2>Payment Result</h2><p class="ew-panel-subtitle">Details of the latest processed student purchase.</p>
+<div class="ew-result-box"><div class="ew-result-item" id="resultStudent">Student: No payment processed yet.</div><div class="ew-result-item" id="resultAmount">Amount paid: —</div><div class="ew-result-balance" id="resultBalance">Remaining balance: —</div></div></section>
+</section>
+
+<footer class="ew-footer">EduWallet · School Canteen Digital Wallet</footer>
+</main></div>
+<script>
+
+function money(value){return "₹"+Number(value||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function showMessage(text,isError=false){const el=document.getElementById("message");el.textContent=text;el.className=isError?"ew-alert error":"ew-alert success";}
+let paymentInProgress=false;
+function initializePage(){document.getElementById("paymentForm").addEventListener("submit",processPayment);}
+async function processPayment(event){
+ event.preventDefault(); if(paymentInProgress)return;
+ const rfidCardId=document.getElementById("rfidCardId").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+ const description=document.getElementById("description").value.trim()||"Canteen purchase";
+ if(!rfidCardId){showMessage("Enter or scan an RFID card ID.",true);return;}
+ if(!Number.isFinite(amount)||amount<=0){showMessage("Enter a valid purchase amount.",true);return;}
+ paymentInProgress=true;const btn=document.getElementById("payBtn");btn.disabled=true;btn.textContent="Processing...";
+ try{
+  const data=await apiRequest("/payments/rfid",{method:"POST",body:JSON.stringify({rfidCardId,amount,description})});
+  const payment=data.payment||data;
+  const studentName=payment.studentName||payment.student?.name||payment.student||data.student||"—";
+  const paidAmount=payment.amount??data.amount??amount;
+  const remainingBalance=payment.remainingBalance??payment.balance??data.remainingBalance??data.balance;
+  document.getElementById("resultStudent").textContent="Student: "+studentName;
+  document.getElementById("resultAmount").textContent="Amount paid: "+money(paidAmount);
+  document.getElementById("resultBalance").textContent="Remaining balance: "+(remainingBalance===undefined?"Updated successfully":money(remainingBalance));
+  showMessage(data.message||"Payment successful.");document.getElementById("paymentForm").reset();
+ }catch(error){showMessage(error.message,true);}
+ finally{paymentInProgress=false;btn.disabled=false;btn.textContent="Process RFID Payment";}
+}
+
+</script>
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
+let user = {};
+try { user = JSON.parse(sessionStorage.getItem("user") || "{}"); } catch { user = {}; }
+
+if (!token || !user.role) {
+  window.location.replace("login.html");
+} else if (user.role !== "Canteen") {
+  document.body.innerHTML = "<main style='padding:30px;color:#172554'><h2>Access denied</h2><p>This page is for canteen accounts only.</p><a href='login.html'>Return to login</a></main>";
+} else {
+  document.getElementById("userName").textContent = user.name || user.username || "Canteen";
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+  if (typeof initializePage === "function") initializePage();
+}
+
+async function apiRequest(path, options = {}) {
+  const headers = {"Authorization":"Bearer " + token, ...(options.headers || {})};
+  if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const response = await fetch(API + path, {...options, headers});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.message || data.error || "Request failed. Please try again.");
+  return data;
+}
+</script>
+</body>
+</html>

@@ -1,92 +1,77 @@
-
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 require("dotenv").config();
-
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const readline = require("readline");
 const User = require("./models/User");
-const Student = require("./models/Student");
 
-const users = [
-  {
-    name: "Admin",
-    username: "admin001",
-    loginId: "admin001",
-    password: "Admin@123",
-    role: "Admin"
-  },
-  {
-    name: "Parent",
-    username: "parent001",
-    loginId: "parent001",
-    password: "Parent@123",
-    role: "Parent",
-    studentId: "STU001"
-  },
-  {
-    name: "Student",
-    username: "student001",
-    loginId: "student001",
-    password: "Student@123",
-    role: "Student",
-    studentId: "STU001"
-  },
-  {
-    name: "Canteen Staff",
-    username: "canteen001",
-    loginId: "canteen001",
-    password: "Canteen@123",
-    role: "Canteen"
-  }
-];
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
 
-async function createUsers() {
+function ask(question) {
+  return new Promise((resolve) => {
+    rl.question(question, (answer) => resolve(answer.trim()));
+  });
+}
+
+async function createAdmin() {
   try {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is missing from backend/.env");
+    }
+
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("MongoDB connected.");
+    console.log("Connected to MongoDB Atlas.");
 
-    const student = await Student.findOne({ studentId: "STU001" });
+    const name = await ask("Enter your Admin name: ");
+    const username = await ask("Choose your Admin username: ");
+    const password = await ask("Choose your Admin password: ");
 
-    if (!student) {
+    if (!name || !username || !password) {
+      throw new Error("Name, username and password are required.");
+    }
+
+    if (password.length < 8) {
+      throw new Error("Use a password with at least 8 characters.");
+    }
+
+    const existingUser = await User.findOne({
+      $or: [{ username }, { loginId: username }]
+    });
+
+    if (existingUser) {
       throw new Error(
-        "Student STU001 was not found. Create or verify the student record first."
+        "That username or login ID already exists. Choose another."
       );
     }
 
-    for (const data of users) {
-      let user = await User.findOne({ username: data.username });
+    const admin = new User({
+      name,
+      username,
+      loginId: username,
+      password,
+      role: "Admin",
+      isActive: true
+    });
 
-      if (!user) {
-        user = await User.findOne({ loginId: data.loginId });
-      }
+    await admin.save();
 
-      if (user) {
-        // Update existing accounts without resetting their passwords.
-        user.name = data.name;
-        user.username = data.username;
-        user.loginId = data.loginId;
-        user.role = data.role;
-
-        if (data.role === "Parent" || data.role === "Student") {
-          user.studentId = "STU001";
-        }
-
-        await user.save();
-        console.log(`Updated: ${data.username}`);
-      } else {
-        // Create only accounts that do not already exist.
-        await User.create(data);
-        console.log(`Created: ${data.username}`);
-      }
-    }
-
-    console.log("User setup completed successfully.");
+    console.log("\nAdmin account created successfully!");
+    console.log("Username:", username);
+    console.log("You can now log in to EduWallet.");
   } catch (error) {
-    console.error("User setup failed:", error.message);
+    console.error("\nSetup failed:", error.message);
     process.exitCode = 1;
   } finally {
+    rl.close();
+
     if (mongoose.connection.readyState !== 0) {
       await mongoose.disconnect();
     }
   }
 }
 
-createUsers();
+createAdmin();

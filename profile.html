@@ -4,43 +4,326 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Profile</title>
-  <link rel="stylesheet" href="style.css">
+  <title>EduWallet | My Profile</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #e8f0ff;
+      color: #172554;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+      color: white;
+      padding: 18px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(16, 32, 74, 0.15);
+    }
+
+    .topbar h2 {
+      font-size: 23px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #userName {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #2456ad;
+      padding: 9px 18px;
+      border-radius: 7px;
+    }
+
+    .logout-btn:hover {
+      background: #dbeafe;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 35px auto;
+      padding: 0 22px;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      font-size: 28px;
+      color: #10204a;
+      margin-bottom: 7px;
+    }
+
+    .page-heading p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    #message {
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #2456ad;
+      font-weight: 600;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d8e5fb;
+      border-radius: 13px;
+      padding: 25px;
+      box-shadow: 0 4px 14px rgba(36, 86, 173, 0.06);
+    }
+
+    .card h2 {
+      font-size: 19px;
+      color: #10204a;
+      margin-bottom: 22px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #e5edfa;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2456ad, #3678d8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .profile-header h3 {
+      color: #172554;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .profile-header p {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #edf2fa;
+      font-size: 14px;
+    }
+
+    .detail-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: #64748b;
+    }
+
+    .detail-value {
+      color: #172554;
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #e8f0ff;
+      color: #2456ad;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      background: #f4f7ff;
+      border: 1px solid #e1eaff;
+      padding: 13px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .quick-links a {
+      display: block;
+      text-decoration: none;
+      color: #2456ad;
+      background: #f4f7ff;
+      border: 1px solid #e1eaff;
+      padding: 13px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .quick-links a:hover {
+      background: #e8f0ff;
+      border-color: #9bbcf2;
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        padding: 15px 18px;
+      }
+
+      .topbar h2 {
+        font-size: 20px;
+      }
+
+      .topbar-right {
+        gap: 10px;
+      }
+
+      #userName {
+        display: none;
+      }
+
+      .container {
+        margin: 25px auto;
+        padding: 0 15px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="topbar">
     <h2>EduWallet</h2>
-    <div>
+
+    <div class="topbar-right">
       <span id="userName">My Profile</span>
-      <button id="logoutBtn" type="button">Logout</button>
+      <button class="logout-btn" id="logoutBtn" type="button">
+        Logout
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <h1>My Profile</h1>
+
+    <div class="page-heading">
+      <h1>My Profile</h1>
+      <p>View your account information and navigate through EduWallet.</p>
+    </div>
+
     <p id="message" role="status"></p>
 
-    <section class="card">
-      <h2>Account Details</h2>
+    <div class="profile-grid">
 
-      <p>Name: <strong id="name">—</strong></p>
-      <p>Username: <strong id="username">—</strong></p>
-      <p>Role: <strong id="role">—</strong></p>
-      <p>Student ID: <strong id="studentId">Not linked</strong></p>
+      <section class="card">
+        <h2>Account Details</h2>
 
-      <p class="muted">
-        To change account details or link a student account, contact the administrator.
-      </p>
-    </section>
+        <div class="profile-header">
+          <div class="avatar" id="avatar">U</div>
+          <div>
+            <h3 id="profileName">My Account</h3>
+            <p id="profileRole">Account Information</p>
+          </div>
+        </div>
 
-    <section class="card">
-      <h2>Quick Links</h2>
-      <p><a id="dashboardLink" href="index.html">Dashboard</a></p>
-      <p><a href="wallet.html">My Wallet</a></p>
-      <p><a href="transactions.html">Transactions</a></p>
-      <p><a href="notifications.html">Notifications</a></p>
-      <p><a href="settings.html">Settings</a></p>
-    </section>
+        <div class="detail-row">
+          <span class="detail-label">Full Name</span>
+          <strong class="detail-value" id="name">—</strong>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Username</span>
+          <strong class="detail-value" id="username">—</strong>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Role</span>
+          <span class="detail-value">
+            <span class="role-badge" id="role">—</span>
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Student ID</span>
+          <strong class="detail-value" id="studentId">Not linked</strong>
+        </div>
+
+        <p class="muted">
+          To change account details or link a student account, contact the administrator.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Quick Links</h2>
+
+        <nav class="quick-links">
+          <a id="dashboardLink" href="index.html">Dashboard</a>
+          <a href="transactions.html">Transactions</a>
+          <a href="spending-analysis.html" id="analysisLink">Spending Analysis</a>
+          <a href="notifications.html">Notifications</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </section>
+
+    </div>
   </main>
 
   <script>
@@ -67,8 +350,17 @@
     if (!token || !user.role) {
       window.location.href = "login.html";
     } else {
+
+      const role = user.role;
+
       document.getElementById("userName").textContent =
         user.name || user.username || "My Profile";
+
+      document.getElementById("profileName").textContent =
+        user.name || user.username || "My Account";
+
+      document.getElementById("profileRole").textContent =
+        role + " Account";
 
       document.getElementById("name").textContent =
         user.name || "Not available";
@@ -77,19 +369,30 @@
         user.username || "Not available";
 
       document.getElementById("role").textContent =
-        user.role || "Not available";
+        role || "Not available";
 
       document.getElementById("studentId").textContent =
         user.studentId || "Not linked";
 
+      const displayName = user.name || user.username || "U";
+
+      document.getElementById("avatar").textContent =
+        displayName.charAt(0).toUpperCase();
+
       document.getElementById("dashboardLink").href =
-        user.role === "Admin" ? "admin-dashboard.html" :
-        user.role === "Student" ? "student-dashboard.html" :
-        user.role === "Canteen" ? "canteen-dashboard.html" :
+        role === "Admin" ? "admin-dashboard.html" :
+        role === "Student" ? "student-dashboard.html" :
+        role === "Canteen" ? "canteen-dashboard.html" :
         "wallet.html";
+
+      // Spending analysis is available to Admin, Parent and Student.
+      if (role === "Canteen") {
+        document.getElementById("analysisLink").style.display = "none";
+      }
 
       message.textContent = "Profile loaded successfully.";
     }
   </script>
+
 </body>
 </html>

@@ -5,62 +5,361 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduWallet | Spending Limits</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #e8f0ff;
+      color: #172554;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+      color: white;
+      padding: 18px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(16, 32, 74, 0.15);
+    }
+
+    .topbar h2 {
+      font-size: 23px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #userName {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #2456ad;
+      padding: 9px 18px;
+      border-radius: 7px;
+    }
+
+    .logout-btn:hover {
+      background: #dbeafe;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 38px auto;
+      padding: 0 22px;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      font-size: 28px;
+      color: #10204a;
+      margin-bottom: 8px;
+    }
+
+    .page-heading p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #message {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #f4f7ff;
+      border: 1px solid #d8e5fb;
+      min-height: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d8e5fb;
+      border-radius: 13px;
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(36, 86, 173, 0.06);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: #10204a;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd9ef;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      color: #172554;
+      background: white;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #3678d8;
+      box-shadow: 0 0 0 3px rgba(54, 120, 216, 0.12);
+    }
+
+    input[readonly] {
+      background: #f1f5fb;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .load-btn {
+      background: #e8f0ff;
+      color: #2456ad;
+      border: 1px solid #c9dcfa;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: -5px;
+      margin-bottom: 25px;
+    }
+
+    .load-btn:hover:not(:disabled) {
+      background: #d8e7ff;
+    }
+
+    .limits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .limit-info {
+      background: #f4f7ff;
+      border: 1px solid #e1eaff;
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 24px;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .save-btn {
+      width: 100%;
+      background: linear-gradient(100deg, #2456ad, #3678d8);
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .save-btn:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .quick-links a {
+      text-decoration: none;
+      color: #2456ad;
+      background: white;
+      border: 1px solid #d8e5fb;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .quick-links a:hover {
+      background: #e8f0ff;
+      border-color: #9bbcf2;
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        padding: 15px 18px;
+      }
+
+      .topbar h2 {
+        font-size: 20px;
+      }
+
+      .topbar-right {
+        gap: 10px;
+      }
+
+      #userName {
+        display: none;
+      }
+
+      .container {
+        margin: 25px auto;
+        padding: 0 15px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .limits-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="topbar">
     <h2>EduWallet</h2>
-    <div>
+
+    <div class="topbar-right">
       <span id="userName">Spending Limits</span>
-      <button id="logoutBtn" type="button">Logout</button>
+      <button class="logout-btn" id="logoutBtn" type="button">
+        Logout
+      </button>
     </div>
   </header>
 
   <main class="container">
-    <h1>Spending Limits</h1>
-    <p>Set daily and weekly spending limits for a student's wallet.</p>
-    <p id="message" role="status"></p>
+
+    <div class="page-heading">
+      <h1>Spending Limits</h1>
+      <p>Manage daily and weekly spending limits for a student's wallet.</p>
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
 
     <section class="card">
+      <h2>Manage Student Limits</h2>
+      <p class="card-description">
+        Enter the student ID to view or update the wallet spending limits.
+      </p>
+
       <form id="limitsForm">
+
         <div class="form-group">
           <label for="studentId">Student ID</label>
-          <input id="studentId" type="text"
-                 placeholder="Enter student ID" required>
+          <input
+            id="studentId"
+            type="text"
+            placeholder="Enter student ID"
+            required
+          >
         </div>
 
-        <button id="loadBtn" type="button">Load Current Limits</button>
+        <button class="load-btn" id="loadBtn" type="button">
+          Load Current Limits
+        </button>
 
-        <div class="form-group">
-          <label for="dailyLimit">Daily limit (₹)</label>
-          <input id="dailyLimit" type="number" min="0" step="0.01"
-                 placeholder="Enter daily limit" required>
+        <div class="limits-grid">
+
+          <div class="form-group">
+            <label for="dailyLimit">Daily Limit (₹)</label>
+            <input
+              id="dailyLimit"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Enter daily limit"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="weeklyLimit">Weekly Limit (₹)</label>
+            <input
+              id="weeklyLimit"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="Enter weekly limit"
+              required
+            >
+          </div>
+
         </div>
 
-        <div class="form-group">
-          <label for="weeklyLimit">Weekly limit (₹)</label>
-          <input id="weeklyLimit" type="number" min="0" step="0.01"
-                 placeholder="Enter weekly limit" required>
+        <div class="limit-info">
+          Daily and weekly limits help parents control student spending
+          and manage their canteen wallet expenses.
         </div>
 
-        <button id="saveBtn" type="submit">Save Limits</button>
+        <button class="save-btn" id="saveBtn" type="submit">
+          Save Limits
+        </button>
+
       </form>
     </section>
 
-    <p>
+    <nav class="quick-links">
       <a id="dashboardLink" href="index.html">Dashboard</a>
-      &nbsp; | &nbsp;
       <a href="wallet.html">Wallet</a>
-      &nbsp; | &nbsp;
       <a href="transactions.html">Transactions</a>
-    </p>
+    </nav>
+
   </main>
 
   <script>
-      const API = "https://eduwallet-c8hd.onrender.com/api";
+    const API = "https://eduwallet-c8hd.onrender.com/api";
     const token = sessionStorage.getItem("token");
 
     let user = {};
+
     try {
       user = JSON.parse(sessionStorage.getItem("user") || "{}");
     } catch {
@@ -77,6 +376,8 @@
     function showMessage(text, isError = false) {
       message.textContent = text;
       message.style.color = isError ? "#b42318" : "#18794e";
+      message.style.background = isError ? "#fff1f0" : "#f0fdf4";
+      message.style.borderColor = isError ? "#fecaca" : "#bbf7d0";
     }
 
     function logout() {
@@ -91,20 +392,27 @@
     if (!token || !user.role) {
       window.location.href = "login.html";
     } else {
+
       document.getElementById("userName").textContent =
         user.name || user.username || user.role;
 
       document.getElementById("dashboardLink").href =
         user.role === "Admin" ? "admin-dashboard.html" :
         user.role === "Student" ? "student-dashboard.html" :
+        user.role === "Canteen" ? "canteen-dashboard.html" :
         "wallet.html";
 
       if (user.role === "Admin") {
+
         studentIdInput.readOnly = false;
+
       } else if (user.role === "Parent" && user.studentId) {
+
         studentIdInput.value = user.studentId;
         studentIdInput.readOnly = true;
+
       } else {
+
         studentIdInput.readOnly = true;
         studentIdInput.value = user.studentId || "";
 
@@ -174,10 +482,13 @@
         studentIdInput.value = wallet.studentId || studentId;
 
         showMessage("Current limits loaded.");
+
       } catch (error) {
+
         dailyInput.value = "";
         weeklyInput.value = "";
         showMessage(error.message, true);
+
       } finally {
         loadBtn.disabled = false;
       }
@@ -189,6 +500,7 @@
 
     document.getElementById("limitsForm")
       .addEventListener("submit", async (event) => {
+
         event.preventDefault();
 
         if (!["Admin", "Parent"].includes(user.role)) {
@@ -234,13 +546,17 @@
           });
 
           showMessage(data.message || "Spending limits saved.");
+
         } catch (error) {
+
           showMessage(error.message, true);
+
         } finally {
           saveBtn.disabled = false;
           saveBtn.textContent = "Save Limits";
         }
       });
   </script>
+
 </body>
 </html>

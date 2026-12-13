@@ -2,249 +2,764 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Spending Analysis</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Spending Analysis</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #e8f0ff;
+  color: #1b2d4b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  background: linear-gradient(180deg, #10204a, #1b3d7d);
+  color: white;
+  padding: 28px 18px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  padding: 5px 12px 35px;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  color: #a9c5f5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+  margin-bottom: 15px;
+}
+
+.nav-link {
+  display: block;
+  color: #dce8ff;
+  text-decoration: none;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #3678d8;
+  color: white;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: linear-gradient(100deg, #10204a, #2456ad, #3678d8);
+  color: white;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: white;
+  color: #174579;
+  border: none;
+  padding: 9px 17px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.content {
+  padding: 32px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+  color: #142d52;
+  margin-bottom: 7px;
+}
+
+.page-heading p {
+  color: #71809b;
+  font-size: 14px;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2456ad;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  border: 1px solid #d6e3f8;
+  box-shadow: 0 5px 18px rgba(30, 65, 120, 0.06);
+}
+
+.card-heading {
+  margin-bottom: 20px;
+}
+
+.card-heading h2 {
+  color: #18365f;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.card-heading p {
+  color: #8795aa;
+  font-size: 13px;
+}
+
+.filter-card {
+  margin-bottom: 22px;
+}
+
+.filter-area {
+  display: flex;
+  align-items: end;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #425575;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd9ee;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #3678d8;
+}
+
+.load-btn {
+  background: #3678d8;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.load-btn:hover {
+  background: #2456ad;
+}
+
+.muted {
+  color: #8795aa;
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.total-card {
+  background: linear-gradient(120deg, #174579, #3678d8);
+  color: white;
+  border: none;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.total-card h2 {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 17px;
+  color: #e2edff;
+}
+
+.total-card h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.total-card p {
+  color: #d6e7ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.method-card {
+  min-height: 175px;
+}
+
+.method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.method-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f3f7ff;
+  border: 1px solid #e2ebfa;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.method-name {
+  color: #52627c;
+  font-weight: 600;
+}
+
+.method-amount {
+  color: #2456ad;
+  font-weight: 700;
+}
+
+.no-data {
+  color: #8795aa;
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.transactions-card {
+  margin-bottom: 20px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+thead {
+  background: #edf4ff;
+}
+
+th {
+  color: #29466f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  padding: 15px 13px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #edf1f7;
+  font-size: 13px;
+  color: #52627c;
+}
+
+tbody tr:hover {
+  background: #f7faff;
+}
+
+.amount {
+  color: #d04444;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 5px;
+  color: #2456ad;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .logo {
+    padding: 5px 8px 18px;
+  }
+
+  .sidebar h3 {
+    display: none;
+  }
+
+  .nav-link {
+    display: inline-block;
+    margin: 3px;
+  }
+
+  .topbar {
+    padding: 17px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .total-card h1 {
+    font-size: 29px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <h2>EduWallet</h2>
-    <div>
-      <span id="userName">Spending Analysis</span>
-      <button id="logoutBtn" type="button">Logout</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <h1>Spending Analysis</h1>
-    <p id="message" role="status">Loading transactions…</p>
+<div class="layout">
 
-    <section class="card">
-      <label for="studentId">Student ID</label>
-      <div class="form-group">
-        <input id="studentId" type="text" placeholder="Enter student ID">
-        <button id="loadBtn" type="button">Load Analysis</button>
+  <aside class="sidebar">
+    <div class="logo">EduWallet</div>
+
+    <h3>Navigation</h3>
+
+    <a href="#" id="dashboardLink" class="nav-link">Dashboard</a>
+    <a href="transactions.html" class="nav-link">Transactions</a>
+    <a href="spending-analysis.html" class="nav-link active">Spending Analysis</a>
+    <a href="notifications.html" class="nav-link">Notifications</a>
+    <a href="profile.html" class="nav-link">My Profile</a>
+    <a href="settings.html" class="nav-link">Settings</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h2>Spending Analysis</h2>
+
+      <div class="topbar-right">
+        <span id="userName">User</span>
+        <button id="logoutBtn" class="logout-btn" type="button">
+          Logout
+        </button>
       </div>
-      <p class="muted">Administrators can enter a student ID. Parents and students see their linked account.</p>
-    </section>
+    </header>
 
-    <section class="card">
-      <h2>Total Spent</h2>
-      <h1 id="totalSpent">₹—</h1>
-      <p>Based on successful debit transactions returned by EduWallet.</p>
-    </section>
+    <section class="content">
 
-    <section class="card">
-      <h2>Spending by Payment Method</h2>
-      <div id="methodSummary">No data yet.</div>
-    </section>
-
-    <section class="card">
-      <h2>Recent Transactions</h2>
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Payment Method</th>
-              <th>Amount</th>
-            </tr>
-          </thead>
-          <tbody id="transactionRows">
-            <tr><td colspan="4">Loading…</td></tr>
-          </tbody>
-        </table>
+      <div class="page-heading">
+        <h1>Spending Analysis</h1>
+        <p>Understand and monitor canteen spending through EduWallet.</p>
       </div>
-    </section>
 
-    <p>
-      <a id="dashboardLink" href="index.html">Back to Dashboard</a>
-      &nbsp; | &nbsp;
-      <a href="transactions.html">All Transactions</a>
-      &nbsp; | &nbsp;
-      <a href="wallet.html">My Wallet</a>
-    </p>
+      <p id="message" class="message" role="status">
+        Loading transactions...
+      </p>
+
+      <section class="card filter-card">
+        <div class="card-heading">
+          <h2>Student Selection</h2>
+          <p>Select a student to view spending details.</p>
+        </div>
+
+        <div class="filter-area">
+          <div class="form-group">
+            <label for="studentId">Student ID</label>
+            <input
+              id="studentId"
+              type="text"
+              placeholder="Enter student ID"
+            >
+          </div>
+
+          <button id="loadBtn" class="load-btn" type="button">
+            Load Analysis
+          </button>
+        </div>
+
+        <p class="muted">
+          Administrators can enter a Student ID. Parents and students
+          automatically see their linked account.
+        </p>
+      </section>
+
+      <div class="summary-grid">
+
+        <section class="card total-card">
+          <h2>Total Spent</h2>
+          <h1 id="totalSpent">₹—</h1>
+          <p>Based on successful debit transactions returned by EduWallet.</p>
+        </section>
+
+        <section class="card method-card">
+          <div class="card-heading">
+            <h2>Spending by Payment Method</h2>
+            <p>Breakdown of successful payments.</p>
+          </div>
+
+          <div id="methodSummary" class="method-list">
+            <p class="no-data">No data yet.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <section class="card transactions-card">
+        <div class="card-heading">
+          <h2>Recent Transactions</h2>
+          <p>Your latest successful spending transactions.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Payment Method</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+
+            <tbody id="transactionRows">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <a href="#" id="backLink" class="back-link">
+        ← Back to Dashboard
+      </a>
+
+    </section>
   </main>
+</div>
 
-  <script>
-    const API = "https://eduwallet-c8hd.onrender.com/api";
-    const token = sessionStorage.getItem("token");
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
 
-    let user = {};
-    try {
-      user = JSON.parse(sessionStorage.getItem("user") || "{}");
-    } catch {
-      user = {};
+let user = {};
+
+try {
+  user = JSON.parse(sessionStorage.getItem("user") || "{}");
+} catch {
+  user = {};
+}
+
+const message = document.getElementById("message");
+const studentIdInput = document.getElementById("studentId");
+const loadBtn = document.getElementById("loadBtn");
+const transactionRows = document.getElementById("transactionRows");
+const methodSummary = document.getElementById("methodSummary");
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "#b42318" : "#2456ad";
+}
+
+function logout() {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", logout);
+
+function addCell(row, text, className = "") {
+  const cell = document.createElement("td");
+  cell.textContent = text;
+
+  if (className) {
+    cell.className = className;
+  }
+
+  row.appendChild(cell);
+}
+
+function addEmptyRow(text) {
+  transactionRows.replaceChildren();
+
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+
+  cell.colSpan = 4;
+  cell.textContent = text;
+
+  row.appendChild(cell);
+  transactionRows.appendChild(row);
+}
+
+function showNoMethods(text) {
+  methodSummary.replaceChildren();
+
+  const paragraph = document.createElement("p");
+  paragraph.className = "no-data";
+  paragraph.textContent = text;
+
+  methodSummary.appendChild(paragraph);
+}
+
+async function loadAnalysis(studentId) {
+  const id = String(studentId || "").trim();
+
+  if (!id) {
+    showMessage("Enter a Student ID first.", true);
+    return;
+  }
+
+  showMessage("Loading spending analysis...");
+
+  document.getElementById("totalSpent").textContent = "₹—";
+  addEmptyRow("Loading...");
+  showNoMethods("Loading...");
+
+  try {
+    const response = await fetch(
+      API + "/transactions?studentId=" + encodeURIComponent(id),
+      {
+        headers: {
+          Authorization: "Bearer " + token
+        }
+      }
+    );
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not load transactions.");
     }
 
-    const message = document.getElementById("message");
-    const studentIdInput = document.getElementById("studentId");
-    const loadBtn = document.getElementById("loadBtn");
-    const transactionRows = document.getElementById("transactionRows");
-    const methodSummary = document.getElementById("methodSummary");
+    const transactions = Array.isArray(data)
+      ? data
+      : data.transactions;
 
-    function money(value) {
-      return "₹" + Number(value || 0).toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+    if (!Array.isArray(transactions)) {
+      throw new Error(
+        "The server returned an unexpected transaction response."
+      );
+    }
+
+    const debits = transactions.filter(
+      item =>
+        item.type === "Debit" &&
+        item.status === "Success"
+    );
+
+    const total = debits.reduce(
+      (sum, item) => sum + Number(item.amount || 0),
+      0
+    );
+
+    document.getElementById("totalSpent").textContent = money(total);
+
+    const methods = {};
+
+    debits.forEach(item => {
+      const method = item.paymentMethod || "Other";
+      methods[method] = (methods[method] || 0) +
+        Number(item.amount || 0);
+    });
+
+    methodSummary.replaceChildren();
+
+    if (Object.keys(methods).length === 0) {
+      showNoMethods("No successful spending transactions yet.");
+    } else {
+      Object.entries(methods).forEach(([method, amount]) => {
+        const item = document.createElement("div");
+        item.className = "method-item";
+
+        const name = document.createElement("span");
+        name.className = "method-name";
+        name.textContent = method;
+
+        const value = document.createElement("span");
+        value.className = "method-amount";
+        value.textContent = money(amount);
+
+        item.append(name, value);
+        methodSummary.appendChild(item);
       });
     }
 
-    function showMessage(text, error = false) {
-      message.textContent = text;
-      message.style.color = error ? "#b42318" : "#18794e";
-    }
+    transactionRows.replaceChildren();
 
-    function logout() {
-      sessionStorage.removeItem("token");
-      sessionStorage.removeItem("user");
-      window.location.href = "login.html";
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", logout);
-
-    function addCell(row, text) {
-      const cell = document.createElement("td");
-      cell.textContent = text;
-      row.appendChild(cell);
-    }
-
-    function addEmptyRow(text) {
-      const row = document.createElement("tr");
-      const cell = document.createElement("td");
-      cell.colSpan = 4;
-      cell.textContent = text;
-      row.appendChild(cell);
-      transactionRows.appendChild(row);
-    }
-
-    async function loadAnalysis(studentId) {
-      const id = String(studentId || "").trim();
-
-      if (!id) {
-        showMessage("Enter a Student ID first.", true);
-        return;
-      }
-
-      showMessage("Loading spending analysis…");
-      document.getElementById("totalSpent").textContent = "₹—";
-      transactionRows.replaceChildren();
-      methodSummary.textContent = "Loading…";
-
-      try {
-        const response = await fetch(
-          API + "/transactions?studentId=" + encodeURIComponent(id),
-          {
-            headers: { Authorization: "Bearer " + token }
-          }
-        );
-
-        const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-          throw new Error(data.message || "Could not load transactions.");
-        }
-
-        const transactions = Array.isArray(data)
-          ? data
-          : data.transactions;
-
-        if (!Array.isArray(transactions)) {
-          throw new Error("The server returned an unexpected transaction response.");
-        }
-
-        const debits = transactions.filter(
-          item => item.type === "Debit" && item.status === "Success"
-        );
-
-        const total = debits.reduce(
-          (sum, item) => sum + Number(item.amount || 0), 0
-        );
-
-        document.getElementById("totalSpent").textContent = money(total);
-
-        const methods = {};
-        debits.forEach(item => {
-          const method = item.paymentMethod || "Other";
-          methods[method] = (methods[method] || 0) + Number(item.amount || 0);
-        });
-
-        methodSummary.replaceChildren();
-
-        if (Object.keys(methods).length === 0) {
-          methodSummary.textContent = "No successful spending transactions yet.";
-        } else {
-          Object.entries(methods).forEach(([method, amount]) => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = method + ": " + money(amount);
-            methodSummary.appendChild(paragraph);
-          });
-        }
-
-        if (debits.length === 0) {
-          addEmptyRow("No successful debit transactions found.");
-        } else {
-          debits.slice(0, 20).forEach(item => {
-            const row = document.createElement("tr");
-
-            const date = item.createdAt
-              ? new Date(item.createdAt).toLocaleString("en-IN")
-              : "—";
-
-            addCell(row, date);
-            addCell(row, item.description || "Canteen purchase");
-            addCell(row, item.paymentMethod || "—");
-            addCell(row, money(item.amount));
-
-            transactionRows.appendChild(row);
-          });
-        }
-
-        showMessage("Spending analysis loaded successfully.");
-      } catch (error) {
-        transactionRows.replaceChildren();
-        addEmptyRow("Unable to load spending records.");
-        methodSummary.textContent = "Analysis unavailable.";
-        showMessage(error.message, true);
-      }
-    }
-
-    if (!token || !user.role) {
-      window.location.href = "login.html";
-    } else if (!["Admin", "Parent", "Student"].includes(user.role)) {
-      document.body.innerHTML =
-        "<main class='container'><h2>Access denied</h2>" +
-        "<a href='login.html'>Return to login</a></main>";
+    if (debits.length === 0) {
+      addEmptyRow("No successful debit transactions found.");
     } else {
-      document.getElementById("userName").textContent =
-        user.name || user.username || user.role;
+      debits.slice(0, 20).forEach(item => {
+        const row = document.createElement("tr");
 
-      document.getElementById("dashboardLink").href =
-        user.role === "Admin" ? "admin-dashboard.html" :
-        user.role === "Student" ? "student-dashboard.html" :
-        "wallet.html";
+        const date = item.createdAt
+          ? new Date(item.createdAt).toLocaleString("en-IN")
+          : "—";
 
-      if (user.role === "Admin") {
-        loadBtn.hidden = false;
-        studentIdInput.readOnly = false;
-      } else {
-        loadBtn.hidden = true;
-        studentIdInput.value = user.studentId || "";
-        studentIdInput.readOnly = true;
-      }
+        addCell(row, date);
+        addCell(row, item.description || "Canteen purchase");
+        addCell(row, item.paymentMethod || "—");
+        addCell(row, money(item.amount), "amount");
 
-      if (user.studentId || user.role === "Admin") {
-        loadAnalysis(user.studentId || "");
-      } else {
-        showMessage("Your account is not linked to a student record.", true);
-      }
+        transactionRows.appendChild(row);
+      });
     }
 
-    loadBtn.addEventListener("click", () => {
-      loadAnalysis(studentIdInput.value);
-    });
-  </script>
+    showMessage("Spending analysis loaded successfully.");
+
+  } catch (error) {
+    addEmptyRow("Unable to load spending records.");
+    showNoMethods("Analysis unavailable.");
+    document.getElementById("totalSpent").textContent = "₹—";
+    showMessage(error.message, true);
+  }
+}
+
+if (!token || !user.role) {
+  window.location.href = "login.html";
+} else if (!["Admin", "Parent", "Student"].includes(user.role)) {
+  document.querySelector(".main").replaceChildren();
+
+  const denied = document.createElement("section");
+  denied.className = "content";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Access denied";
+  heading.style.color = "#142d52";
+
+  const link = document.createElement("a");
+  link.href = "login.html";
+  link.textContent = "Return to login";
+  link.className = "back-link";
+
+  denied.append(heading, link);
+  document.querySelector(".main").appendChild(denied);
+
+} else {
+  document.getElementById("userName").textContent =
+    user.name || user.username || user.role;
+
+  const dashboard =
+    user.role === "Admin" ? "admin-dashboard.html" :
+    user.role === "Student" ? "student-dashboard.html" :
+    "wallet.html";
+
+  document.getElementById("dashboardLink").href = dashboard;
+  document.getElementById("backLink").href = dashboard;
+
+  if (user.role === "Admin") {
+    loadBtn.hidden = false;
+    studentIdInput.readOnly = false;
+    studentIdInput.value = "";
+    showMessage("Enter a Student ID to view spending analysis.");
+  } else {
+    loadBtn.hidden = true;
+    studentIdInput.value = user.studentId || "";
+    studentIdInput.readOnly = true;
+
+    if (user.studentId) {
+      loadAnalysis(user.studentId);
+    } else {
+      showMessage(
+        "Your account is not linked to a student record.",
+        true
+      );
+      document.getElementById("totalSpent").textContent = "₹—";
+      showNoMethods("Student account is not linked.");
+      addEmptyRow("Student account is not linked.");
+    }
+  }
+}
+
+loadBtn.addEventListener("click", () => {
+  if (user.role !== "Admin") return;
+  loadAnalysis(studentIdInput.value);
+});
+</script>
+
 </body>
 </html>

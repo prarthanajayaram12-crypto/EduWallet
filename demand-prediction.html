@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Canteen</title>
+<link rel="stylesheet" href="canteen-common.css">
+</head>
+<body>
+<header class="ew-topbar">
+  <h2 class="ew-brand">EduWallet</h2>
+  <div class="ew-header-right"><span class="ew-user" id="userName">Canteen</span><button class="ew-logout" id="logoutBtn" type="button">Logout</button></div>
+</header>
+<div class="ew-layout">
+<aside class="ew-sidebar">
+  <p class="ew-sidebar-title">CANTEEN MENU</p>
+  <a class="ew-side-link " href="canteen-dashboard.html"><span class="ew-side-icon">⌂</span><span><strong>Overview</strong><small>Dashboard</small></span></a>
+  <a class="ew-side-link " href="canteen-payments.html"><span class="ew-side-icon">▣</span><span><strong>RFID Payment</strong><small>Process purchases</small></span></a>
+  <a class="ew-side-link " href="menu-management.html"><span class="ew-side-icon">☷</span><span><strong>Menu Management</strong><small>Manage food items</small></span></a>
+  <a class="ew-side-link active" href="demand-prediction.html"><span class="ew-side-icon">▥</span><span><strong>Demand Prediction</strong><small>View estimates</small></span></a>
+  <a class="ew-side-link" href="transactions.html"><span class="ew-side-icon">↕</span><span><strong>Transactions</strong><small>Payment history</small></span></a>
+  <a class="ew-side-link" href="notifications.html"><span class="ew-side-icon">♢</span><span><strong>Notifications</strong><small>Updates</small></span></a>
+</aside>
+<main class="ew-shell">
+
+<section class="ew-heading"><p class="ew-eyebrow">Canteen Staff Portal</p><h1>Demand Prediction</h1><p>Review estimated canteen demand using the existing EduWallet prediction service.</p></section>
+<section class="ew-panel">
+<div class="ew-demand-top"><h2>AI Canteen Demand Prediction</h2><button id="refreshDemandBtn" class="ew-refresh-btn" type="button">↻ Refresh Predictions</button></div>
+<p class="ew-section-description">View historical orders and estimated demand returned by the prediction service.</p>
+<p id="demandMessage" role="status">Loading demand predictions...</p><div id="demandResults"></div>
+<p class="ew-muted">Forecast quality depends on the available historical purchase data.</p>
+</section>
+
+<footer class="ew-footer">EduWallet · School Canteen Digital Wallet</footer>
+</main></div>
+<script>
+
+const demandMessage=document.getElementById("demandMessage"),demandResults=document.getElementById("demandResults");
+function initializePage(){document.getElementById("refreshDemandBtn").addEventListener("click",loadDemandPredictions);loadDemandPredictions();}
+async function loadDemandPredictions(){
+ demandMessage.textContent="Loading predictions...";demandResults.replaceChildren();
+ try{
+  const data=await apiRequest("/demand/prediction");
+  const predictions=Array.isArray(data)?data:(data.predictions||data.results||data.data||[]);
+  if(!predictions.length){demandMessage.textContent=data.message||"No prediction records are available yet.";return;}
+  demandMessage.textContent="Demand prediction results loaded successfully.";
+  const table=document.createElement("table"),thead=document.createElement("thead"),headerRow=document.createElement("tr");
+  ["Food Item","All-time Orders","Recent Orders","Estimated Demand","Demand Level"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headerRow.appendChild(th);});
+  thead.appendChild(headerRow);table.appendChild(thead);const tbody=document.createElement("tbody");
+  predictions.forEach(item=>{
+   const row=document.createElement("tr"),values=[item.item||item.foodItem||item.name||"—",item.totalOrders??item.totalSales??"—",item.recentOrders??item.last7DaysOrders??"—",item.estimatedNextWeek??item.predictedDemand??"—"];
+   values.forEach(value=>{const cell=document.createElement("td");cell.textContent=String(value);row.appendChild(cell);});
+   const demandCell=document.createElement("td"),badge=document.createElement("span"),level=String(item.demandLevel||item.demand||"—"),lower=level.toLowerCase();
+   badge.className="ew-demand-badge";if(lower.includes("high"))badge.classList.add("high");else if(lower.includes("medium"))badge.classList.add("medium");else if(lower.includes("low"))badge.classList.add("low");
+   badge.textContent=level;demandCell.appendChild(badge);row.appendChild(demandCell);tbody.appendChild(row);
+  });
+  table.appendChild(tbody);demandResults.appendChild(table);
+ }catch(error){demandMessage.textContent="Could not load predictions: "+error.message;}
+}
+
+</script>
+<script>
+const API = "https://eduwallet-c8hd.onrender.com/api";
+const token = sessionStorage.getItem("token");
+let user = {};
+try { user = JSON.parse(sessionStorage.getItem("user") || "{}"); } catch { user = {}; }
+
+if (!token || !user.role) {
+  window.location.replace("login.html");
+} else if (user.role !== "Canteen") {
+  document.body.innerHTML = "<main style='padding:30px;color:#172554'><h2>Access denied</h2><p>This page is for canteen accounts only.</p><a href='login.html'>Return to login</a></main>";
+} else {
+  document.getElementById("userName").textContent = user.name || user.username || "Canteen";
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+  if (typeof initializePage === "function") initializePage();
+}
+
+async function apiRequest(path, options = {}) {
+  const headers = {"Authorization":"Bearer " + token, ...(options.headers || {})};
+  if (options.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const response = await fetch(API + path, {...options, headers});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.message || data.error || "Request failed. Please try again.");
+  return data;
+}
+</script>
+</body>
+</html>
