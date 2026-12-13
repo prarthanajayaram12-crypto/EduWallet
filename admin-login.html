@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | EduWallet</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      background: #f3f6fc;
+      display: flex;
+      flex-direction: column;
+      color: #172b4d;
+    }
+
+    nav {
+      height: 75px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: #173b75;
+    }
+
+    .logo span {
+      color: #4385ed;
+    }
+
+    nav a {
+      color: #52709a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      padding: 38px;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(30, 60, 110, 0.09);
+    }
+
+    .icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 15px;
+      background: #eaf2ff;
+      color: #2865bd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+      color: #17345f;
+    }
+
+    .subtitle {
+      color: #7a8ba5;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #344b6b;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dce4ef;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 20px;
+      font-family: inherit;
+    }
+
+    input:focus {
+      border-color: #4385ed;
+      box-shadow: 0 0 0 3px rgba(67, 133, 237, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #245eb5;
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #194b98;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 16px;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .security {
+      margin-top: 22px;
+      text-align: center;
+      color: #8292a9;
+      font-size: 12px;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #3269b8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #8998ad;
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 28px 22px;
+      }
+
+      nav {
+        padding: 0 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">EduWallet<span>.</span></div>
+    <a href="index.html">← Back to Home</a>
+  </nav>
+
+  <main>
+    <div class="login-card">
+
+      <div class="icon">♙</div>
+
+      <h1>School Admin Login</h1>
+
+      <p class="subtitle">
+        Sign in to access your school administration dashboard.
+      </p>
+
+      <form id="adminLoginForm">
+
+        <label for="username">Admin Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter your username"
+          required
+          autocomplete="username"
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+          autocomplete="current-password"
+        >
+
+        <button type="submit" id="loginButton">
+          Sign In to Dashboard
+        </button>
+
+      </form>
+
+      <div id="message"></div>
+
+      <p class="security">
+        🔒 Secure access for authorized school administrators only.
+      </p>
+
+      <a href="index.html" class="back">Return to EduWallet Home</a>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 EduWallet. All rights reserved.
+  </footer>
+
+  <script>
+    const API = "https://eduwallet-c8hd.onrender.com/api";
+
+    const form = document.getElementById("adminLoginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success = false) {
+      message.style.display = "block";
+      message.textContent = text;
+      message.style.background = success ? "#e9f8ef" : "#fff0f0";
+      message.style.color = success ? "#207544" : "#c0392b";
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      button.disabled = true;
+      button.textContent = "Signing in...";
+      message.style.display = "none";
+
+      try {
+        const response = await fetch(`${API}/login`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: username,
+            password: password
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Invalid username or password.");
+        }
+
+        if (!data.user || !data.token) {
+          throw new Error("Invalid server response. Please try again.");
+        }
+
+        if (data.user.role !== "Admin") {
+          throw new Error("Access denied. This account is not an Admin account.");
+        }
+
+        sessionStorage.setItem("token", data.token);
+        sessionStorage.setItem("user", JSON.stringify(data.user));
+
+        sessionStorage.setItem("eduwalletToken", data.token);
+        sessionStorage.setItem("eduwalletUser", JSON.stringify(data.user));
+
+        showMessage("Login successful! Opening dashboard...", true);
+
+        window.location.href = "admin-dashboard.html";
+
+      } catch (error) {
+        showMessage(error.message);
+        button.disabled = false;
+        button.textContent = "Sign In to Dashboard";
+      }
+    });
+  </script>
+
+</body>
+</html>

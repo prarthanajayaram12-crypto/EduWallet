@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,166 +6,717 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduWallet | Admin Dashboard</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== ADMIN BLUE THEME ===== */
+
+    body.admin-dashboard {
+      margin: 0;
+      background: #e8f0ff !important;
+      color: #172554;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .admin-header {
+      min-height: 76px;
+      padding: 14px 30px;
+      box-sizing: border-box;
+      background: linear-gradient(110deg, #10204a, #2456ad, #3678d8) !important;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-header .app-brand {
+      color: white;
+      font-size: 25px;
+      font-weight: 750;
+    }
+
+    .admin-header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .admin-user {
+      color: white;
+      font-weight: 600;
+    }
+
+    .admin-header .secondary-button {
+      background: white;
+      color: #173c88;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-header .secondary-button:hover {
+      background: #dce9ff;
+    }
+
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - 76px);
+      background: #e8f0ff;
+    }
+
+    /* Sidebar */
+
+    .admin-sidebar {
+      width: 245px;
+      min-width: 245px;
+      box-sizing: border-box;
+      padding: 28px 16px;
+      background: linear-gradient(180deg, #142b5c, #1b3d7d) !important;
+      border: none !important;
+    }
+
+    .admin-sidebar .sidebar-label {
+      color: #a9c5f5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      padding: 0 13px;
+      margin: 12px 0 14px;
+    }
+
+    .admin-sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 13px 14px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      color: #e3edff !important;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .admin-sidebar a:hover {
+      background: #315da5;
+      color: white !important;
+    }
+
+    .admin-sidebar a.active {
+      background: #4b83df !important;
+      color: white !important;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Main content */
+
+    .admin-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 1500px;
+      padding: 34px;
+      box-sizing: border-box;
+      background: #e8f0ff !important;
+    }
+
+    .admin-heading {
+      margin-bottom: 28px;
+    }
+
+    .admin-heading h1 {
+      color: #142e64;
+      font-size: 29px;
+      font-weight: 750;
+      margin-bottom: 7px;
+    }
+
+    .admin-heading p {
+      color: #526b96;
+      font-size: 14px;
+    }
+
+    /* Statistics */
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .admin-stat {
+      position: relative;
+      overflow: hidden;
+      min-height: 145px;
+      padding: 23px;
+      box-sizing: border-box;
+      background: linear-gradient(140deg, #ffffff, #e1ecff) !important;
+      border: 1px solid #c3d7f8 !important;
+      border-top: 5px solid #3475d2 !important;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(31, 70, 135, 0.09);
+    }
+
+    .admin-stat-label {
+      color: #46618e;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .admin-stat h2 {
+      margin-top: 15px;
+      color: #17499c;
+      font-size: 27px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    /* Sections */
+
+    .admin-section {
+      padding: 25px;
+      margin-bottom: 25px;
+      background: #ffffff !important;
+      border: 1px solid #cbdcf7 !important;
+      border-radius: 14px;
+      border-left: 5px solid #3678d8 !important;
+      box-shadow: 0 5px 18px rgba(31, 70, 135, 0.07);
+    }
+
+    .admin-section-heading {
+      color: #173c80;
+      font-size: 19px;
+      font-weight: 750;
+      margin-bottom: 7px;
+    }
+
+    .admin-section-description {
+      color: #667da3;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    /* Shortcut cards */
+
+    .admin-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .admin-shortcut {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      min-height: 110px;
+      padding: 19px;
+      box-sizing: border-box;
+      border-radius: 11px;
+      border: 1px solid #b9d0f5;
+      background: linear-gradient(135deg, #e9f1ff, #d5e5ff);
+      color: #173c80;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .admin-shortcut:hover {
+      background: #c8dcff;
+      border-color: #6b9de8;
+      transform: translateY(-3px);
+    }
+
+    .admin-shortcut strong {
+      font-size: 14px;
+      color: #173c80;
+    }
+
+    .admin-shortcut span {
+      color: #536d99;
+      font-size: 12px;
+    }
+
+    /* Create Account form */
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 22px;
+    }
+
+    .admin-form-grid .form-group {
+      min-width: 0;
+    }
+
+    .admin-section label {
+      display: block;
+      color: #24477f;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .admin-section input,
+    .admin-section select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 13px;
+      border: 1px solid #b9ccec;
+      border-radius: 8px;
+      background: #f5f8ff;
+      color: #172554;
+      outline: none;
+    }
+
+    .admin-section input:focus,
+    .admin-section select:focus {
+      border-color: #3475d2;
+      box-shadow: 0 0 0 3px rgba(52,117,210,0.12);
+    }
+
+    .admin-section small {
+      display: block;
+      margin-top: 7px;
+      color: #7185a6;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .admin-create-button {
+      min-width: 170px;
+      margin-top: 18px;
+      padding: 12px 20px;
+      background: linear-gradient(110deg, #214b9b, #3678d8) !important;
+      color: white !important;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-create-button:hover {
+      background: #173c80 !important;
+    }
+
+    .admin-create-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .admin-message {
+      margin-top: 13px;
+      overflow-wrap: anywhere;
+      color: #24477f;
+      font-size: 13px;
+    }
+
+    /* Transactions table */
+
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid #cbdcf7;
+      border-radius: 10px;
+    }
+
+    .admin-table-wrap table {
+      width: 100%;
+      min-width: 650px;
+      margin: 0;
+      border-collapse: collapse;
+    }
+
+    .admin-table-wrap th {
+      padding: 15px;
+      background: #dce9ff !important;
+      color: #173c80;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .admin-table-wrap td {
+      padding: 14px 15px;
+      background: #ffffff;
+      color: #435878;
+      font-size: 13px;
+      border-bottom: 1px solid #e5edfa;
+    }
+
+    .admin-table-wrap tbody tr:hover td {
+      background: #f0f5ff;
+    }
+
+    .admin-page-message {
+      margin: 12px 0 20px;
+      color: #b42318;
+      font-size: 13px;
+    }
+
+    /* Account view */
+
+    #accountView {
+      display: none;
+    }
+
+    #accountView.visible {
+      display: block;
+    }
+
+    #overviewView.hidden {
+      display: none;
+    }
+
+    .account-detail {
+      padding: 17px;
+      margin-bottom: 14px;
+      background: #eaf2ff;
+      border: 1px solid #c6d9f8;
+      border-radius: 10px;
+    }
+
+    .account-detail label {
+      color: #59739e;
+      margin-bottom: 6px;
+    }
+
+    .account-detail p {
+      color: #173c80;
+      font-size: 16px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .account-back-button {
+      margin-top: 18px;
+      padding: 11px 19px;
+      color: white;
+      background: #2456ad;
+      border: none;
+      border-radius: 8px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .account-back-button:hover {
+      background: #173c80;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 1050px) {
+      .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-shortcuts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .admin-layout {
+        flex-direction: column;
+      }
+
+      .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 12px;
+      }
+
+      .admin-sidebar .sidebar-label {
+        display: none;
+      }
+
+      .admin-sidebar a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin: 0;
+      }
+
+      .admin-content {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .admin-header {
+        padding: 13px 16px;
+      }
+
+      .admin-header .app-brand {
+        font-size: 21px;
+      }
+
+      .admin-header-right {
+        gap: 9px;
+      }
+
+      .admin-user {
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .admin-content {
+        padding: 20px 13px;
+      }
+
+      .admin-heading h1 {
+        font-size: 24px;
+      }
+
+      .admin-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-stat {
+        min-height: 115px;
+      }
+
+      .admin-section {
+        padding: 19px 14px;
+      }
+
+      .admin-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-create-button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="app-header">
+
+<body class="admin-dashboard">
+
+  <header class="app-header admin-header">
     <div class="app-brand">EduWallet</div>
-    <div>
-      <span id="adminName">School Admin</span>
-      <button id="logoutButton" class="secondary-button" style="margin-left:12px;">
+
+    <div class="admin-header-right">
+      <span id="adminName" class="admin-user">School Admin</span>
+      <button id="logoutButton" class="secondary-button" type="button">
         Logout
       </button>
     </div>
   </header>
 
-  <div class="dashboard-layout">
-    <nav class="sidebar">
-      <a href="admin-dashboard.html" class="active">Overview</a>
+  <div class="dashboard-layout admin-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar admin-sidebar">
+
+      <p class="sidebar-label">Main Menu</p>
+
+      <a href="#overview" id="overviewLink" class="active">Overview</a>
       <a href="students.html">Students</a>
       <a href="transactions.html">Transactions</a>
       <a href="card-management.html">RFID Cards</a>
       <a href="spending-analysis.html">Spending Analysis</a>
       <a href="notifications.html">Notifications</a>
-      <a href="profile.html">Profile</a>
-      <a href="settings.html">Settings</a>
+
+      <p class="sidebar-label">Account</p>
+      <a href="#account" id="accountLink">Account Information</a>
+
     </nav>
 
-    <main class="dashboard-content">
-      <section class="page-heading">
-        <h1>Admin Dashboard</h1>
-        <p>Manage school payments and monitor EduWallet activity.</p>
-      </section>
+    <main class="dashboard-content admin-content">
 
-      <!-- Dashboard statistics -->
-      <section class="stats-grid">
-        <article class="stat-card">
-          <p>Total Students</p>
-          <h2 id="studentCount">Loading...</h2>
-        </article>
+      <!-- OVERVIEW VIEW -->
+      <div id="overviewView">
 
-        <article class="stat-card">
-          <p>Active RFID Cards</p>
-          <h2 id="cardCount">Loading...</h2>
-        </article>
+        <section class="page-heading admin-heading">
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back! Here's an overview of your school's EduWallet activity.</p>
+        </section>
 
-        <article class="stat-card">
-          <p>Total Wallet Balance</p>
-          <h2 id="walletTotal">Loading...</h2>
-        </article>
+        <!-- Statistics -->
+        <section class="stats-grid admin-stats">
 
-        <article class="stat-card">
-          <p>Total Transactions</p>
-          <h2 id="transactionCount">Loading...</h2>
-        </article>
-      </section>
+          <article class="stat-card admin-stat">
+            <p class="admin-stat-label">Total Students</p>
+            <h2 id="studentCount">Loading...</h2>
+          </article>
 
-      <!-- School management -->
-      <section class="content-card">
-        <h2>School Management</h2>
-        <p>Manage students, RFID cards and payment records.</p>
+          <article class="stat-card admin-stat">
+            <p class="admin-stat-label">Active RFID Cards</p>
+            <h2 id="cardCount">Loading...</h2>
+          </article>
 
-        <div class="form-actions" style="margin-top:20px;">
-          <a href="students.html" class="primary-button" style="width:auto;">
-            Manage Students
-          </a>
+          <article class="stat-card admin-stat">
+            <p class="admin-stat-label">Total Wallet Balance</p>
+            <h2 id="walletTotal">Loading...</h2>
+          </article>
 
-          <a href="card-management.html" class="secondary-button">
-            Manage RFID Cards
-          </a>
+          <article class="stat-card admin-stat">
+            <p class="admin-stat-label">Total Transactions</p>
+            <h2 id="transactionCount">Loading...</h2>
+          </article>
 
-          <a href="transactions.html" class="secondary-button">
-            View Transactions
-          </a>
+        </section>
+
+        <!-- School Management -->
+        <section class="content-card admin-section">
+
+          <h2 class="admin-section-heading">School Management</h2>
+
+          <p class="admin-section-description">
+            Manage student records, RFID cards and school payment activities.
+          </p>
+
+          <div class="admin-shortcuts">
+
+            <a href="students.html" class="admin-shortcut">
+              <strong>Manage Students</strong>
+              <span>Add and manage student records.</span>
+            </a>
+
+            <a href="card-management.html" class="admin-shortcut">
+              <strong>Manage RFID Cards</strong>
+              <span>Manage student RFID card details.</span>
+            </a>
+
+            <a href="transactions.html" class="admin-shortcut">
+              <strong>View Transactions</strong>
+              <span>Monitor wallet payments and records.</span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Create Account -->
+        <section class="content-card admin-section">
+
+          <h2 class="admin-section-heading">Create Account</h2>
+
+          <p class="admin-section-description">
+            Create login accounts for parents, students and canteen staff.
+          </p>
+
+          <form id="accountForm">
+
+            <div class="admin-form-grid">
+
+              <div class="form-group">
+                <label for="accountRole">Account Type</label>
+                <select id="accountRole" required>
+                  <option value="">Choose account type</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Student">Student</option>
+                  <option value="Canteen">Canteen Staff</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="accountName">Full Name</label>
+                <input id="accountName" type="text"
+                  placeholder="Enter full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="accountUsername">Username</label>
+                <input id="accountUsername" type="text"
+                  placeholder="Choose a username"
+                  autocomplete="off" required>
+              </div>
+
+              <div class="form-group">
+                <label for="accountPassword">Password</label>
+                <input id="accountPassword" type="password"
+                  placeholder="At least 8 characters"
+                  minlength="8" autocomplete="new-password" required>
+              </div>
+
+              <div class="form-group" id="studentIdGroup">
+                <label for="accountStudentId">Student ID</label>
+                <input id="accountStudentId" type="text"
+                  placeholder="Enter an existing Student ID">
+                <small>
+                  Required for Parent and Student accounts.
+                  Add the student record first.
+                </small>
+              </div>
+
+            </div>
+
+            <button type="submit"
+              class="primary-button admin-create-button"
+              id="createAccountButton">
+              Create Account
+            </button>
+
+            <p id="accountMessage" class="admin-message"
+              role="status" aria-live="polite"></p>
+
+          </form>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="content-card admin-section">
+
+          <h2 class="admin-section-heading">Recent Transactions</h2>
+
+          <p id="transactionMessage" class="empty-state" role="status">
+            Loading transactions...
+          </p>
+
+          <div id="recentTransactions" class="admin-table-wrap"></div>
+
+        </section>
+
+        <p id="pageMessage" class="admin-page-message" role="status"></p>
+
+      </div>
+
+      <!-- SEPARATE ACCOUNT VIEW -->
+      <section id="accountView">
+
+        <div class="page-heading admin-heading">
+          <h1>Account Information</h1>
+          <p>View your administrator account details.</p>
         </div>
-      </section>
 
-      <!-- Create accounts -->
-      <section class="content-card">
-        <h2>Create Account</h2>
-        <p>
-          Create Parent, Student, and Canteen Staff accounts.
-          Only the School Admin can create these accounts.
-        </p>
+        <section class="content-card admin-section">
 
-        <form id="accountForm">
-          <div class="form-group">
-            <label for="accountRole">Account Type</label>
-            <select id="accountRole" required>
-              <option value="">Choose account type</option>
-              <option value="Parent">Parent</option>
-              <option value="Student">Student</option>
-              <option value="Canteen">Canteen Staff</option>
-            </select>
+          <h2 class="admin-section-heading">Administrator Details</h2>
+
+          <p class="admin-section-description">
+            Your account information is displayed below.
+          </p>
+
+          <div class="account-detail">
+            <label>Full Name</label>
+            <p id="profileName">—</p>
           </div>
 
-          <div class="form-group">
-            <label for="accountName">Full Name</label>
-            <input
-              id="accountName"
-              type="text"
-              placeholder="Enter full name"
-              required
-            >
+          <div class="account-detail">
+            <label>Username</label>
+            <p id="profileUsername">—</p>
           </div>
 
-          <div class="form-group">
-            <label for="accountUsername">Username</label>
-            <input
-              id="accountUsername"
-              type="text"
-              placeholder="Choose a username"
-              autocomplete="off"
-              required
-            >
+          <div class="account-detail">
+            <label>Account Role</label>
+            <p id="profileRole">—</p>
           </div>
 
-          <div class="form-group">
-            <label for="accountPassword">Password</label>
-            <input
-              id="accountPassword"
-              type="password"
-              placeholder="At least 8 characters"
-              minlength="8"
-              autocomplete="new-password"
-              required
-            >
-          </div>
-
-          <div class="form-group" id="studentIdGroup">
-            <label for="accountStudentId">Student ID</label>
-            <input
-              id="accountStudentId"
-              type="text"
-              placeholder="Enter an existing Student ID"
-            >
-            <small>
-              Required for Parent and Student accounts.
-              Add the student record first.
-            </small>
-          </div>
-
-          <button
-            type="submit"
-            class="primary-button"
-            id="createAccountButton"
-          >
-            Create Account
+          <button type="button" id="backOverviewButton"
+            class="account-back-button">
+            Back to Overview
           </button>
 
-          <p id="accountMessage" role="status" aria-live="polite"></p>
-        </form>
+        </section>
+
       </section>
 
-      <!-- Recent transactions -->
-      <section class="content-card">
-        <h2>Recent Transactions</h2>
-        <p id="transactionMessage" class="empty-state" role="status">
-          Loading transactions...
-        </p>
-        <div id="recentTransactions"></div>
-      </section>
-
-      <p id="pageMessage" role="status"></p>
     </main>
   </div>
 
@@ -187,8 +739,57 @@
       window.location.replace("login.html");
     } else {
       adminName.textContent = user.name || "School Admin";
+
+      document.getElementById("profileName").textContent =
+        user.name || "—";
+
+      document.getElementById("profileUsername").textContent =
+        user.username || "—";
+
+      document.getElementById("profileRole").textContent =
+        user.role || "Admin";
+
       loadDashboard();
     }
+
+    // Switch between Overview and Account
+    const overviewView = document.getElementById("overviewView");
+    const accountView = document.getElementById("accountView");
+    const overviewLink = document.getElementById("overviewLink");
+    const accountLink = document.getElementById("accountLink");
+
+    function showOverview() {
+      overviewView.classList.remove("hidden");
+      accountView.classList.remove("visible");
+
+      overviewLink.classList.add("active");
+      accountLink.classList.remove("active");
+
+      history.replaceState(null, "", "#overview");
+    }
+
+    function showAccount() {
+      overviewView.classList.add("hidden");
+      accountView.classList.add("visible");
+
+      accountLink.classList.add("active");
+      overviewLink.classList.remove("active");
+
+      history.replaceState(null, "", "#account");
+    }
+
+    overviewLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      showOverview();
+    });
+
+    accountLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      showAccount();
+    });
+
+    document.getElementById("backOverviewButton")
+      .addEventListener("click", showOverview);
 
     // Logout
     document.getElementById("logoutButton").addEventListener("click", () => {
@@ -199,7 +800,7 @@
       window.location.replace("login.html");
     });
 
-    // Fetch data from the backend
+    // Fetch backend data
     async function getData(endpoint) {
       const response = await fetch(API + endpoint, {
         headers: {
@@ -289,6 +890,7 @@
             0
           )
         );
+
       } else {
         document.getElementById("studentCount").textContent = "—";
         document.getElementById("cardCount").textContent = "—";
@@ -307,6 +909,7 @@
           transactions.length;
 
         renderTransactions(transactions);
+
       } else {
         document.getElementById("transactionCount").textContent = "—";
 
@@ -322,7 +925,7 @@
       pageMessage.textContent = errors.join(" ");
     }
 
-    // Show or hide Student ID depending on account type
+    // Student ID field visibility
     const accountRole = document.getElementById("accountRole");
     const studentIdGroup = document.getElementById("studentIdGroup");
     const accountStudentId = document.getElementById("accountStudentId");
@@ -343,7 +946,7 @@
     accountRole.addEventListener("change", updateStudentIdField);
     updateStudentIdField();
 
-    // Create account — backend restricts this endpoint to Admin
+    // Create account
     document.getElementById("accountForm").addEventListener(
       "submit",
       async (event) => {
@@ -352,17 +955,10 @@
         const message = document.getElementById("accountMessage");
         const button = document.getElementById("createAccountButton");
 
-        const name =
-          document.getElementById("accountName").value.trim();
-
-        const username =
-          document.getElementById("accountUsername").value.trim();
-
-        const password =
-          document.getElementById("accountPassword").value;
-
+        const name = document.getElementById("accountName").value.trim();
+        const username = document.getElementById("accountUsername").value.trim();
+        const password = document.getElementById("accountPassword").value;
         const role = accountRole.value;
-
         const studentId = accountStudentId.value.trim();
 
         message.textContent = "";
@@ -404,11 +1000,12 @@
 
           document.getElementById("accountForm").reset();
           updateStudentIdField();
+
         } catch (error) {
           console.error("Create account error:", error);
-
           message.textContent =
             error.message || "Could not connect to the server.";
+
         } finally {
           button.disabled = false;
           button.textContent = "Create Account";
@@ -431,7 +1028,6 @@
       message.textContent = "";
 
       const table = document.createElement("table");
-      table.style.width = "100%";
 
       const thead = document.createElement("thead");
       const headerRow = document.createElement("tr");
@@ -494,5 +1090,6 @@
       container.appendChild(table);
     }
   </script>
+
 </body>
 </html>

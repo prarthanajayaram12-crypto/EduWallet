@@ -1,62 +1,434 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | Login</title>
-  <link rel="stylesheet" href="style.css">
+  <title>EduWallet | User Login</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      background: #f3f6fc;
+      color: #17345f;
+    }
+
+    nav {
+      height: 76px;
+      padding: 0 8%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e8edf5;
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: #173b75;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #4385ed;
+    }
+
+    nav a.home-link {
+      color: #52709a;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .main {
+      min-height: calc(100vh - 130px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 45px 7%;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 1050px;
+      min-height: 540px;
+      background: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 55px rgba(27, 57, 103, 0.10);
+    }
+
+    /* Left welcome section */
+
+    .welcome-section {
+      background: linear-gradient(145deg, #15366c, #2865b7);
+      padding: 55px 45px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-section::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      right: -110px;
+      top: -100px;
+    }
+
+    .welcome-section::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 50%;
+      right: -70px;
+      bottom: -110px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #b9d5ff;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .welcome-section h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 37px;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-section p {
+      color: #d5e4fa;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 370px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wallet-visual {
+      margin-top: 40px;
+      width: 205px;
+      height: 125px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #ffffff, #dceaff);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.17);
+      padding: 20px;
+      color: #214e91;
+      transform: rotate(-5deg);
+      position: relative;
+      z-index: 1;
+    }
+
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .wallet-chip {
+      width: 27px;
+      height: 20px;
+      border-radius: 5px;
+      background: #b6cce9;
+      margin-top: 18px;
+    }
+
+    .wallet-bottom {
+      font-size: 11px;
+      margin-top: 13px;
+      color: #6481a9;
+      font-weight: 600;
+    }
+
+    /* Right login section */
+
+    .login-section {
+      padding: 55px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #eaf2ff;
+      color: #2865bd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 22px;
+    }
+
+    .login-section h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 29px;
+      color: #17345f;
+      margin-bottom: 8px;
+    }
+
+    .login-description {
+      font-size: 14px;
+      color: #8190a7;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #344b6b;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid #dce4ef;
+      border-radius: 9px;
+      background: #fbfcff;
+      font-family: inherit;
+      font-size: 14px;
+      color: #263d5e;
+      outline: none;
+      margin-bottom: 20px;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #4385ed;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(67,133,237,0.10);
+    }
+
+    input::placeholder {
+      color: #a2afc1;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      height: 49px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(100deg, #245eb5, #4385ed);
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 16px rgba(36,94,181,0.20);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(36,94,181,0.27);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #message {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 14px;
+      color: #c0392b;
+      min-height: 18px;
+    }
+
+    .secure-note {
+      text-align: center;
+      color: #92a0b4;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 17px;
+      font-size: 12px;
+      color: #8a98ac;
+    }
+
+    @media (max-width: 800px) {
+      .main {
+        padding: 30px 20px;
+      }
+
+      .login-container {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-section {
+        padding: 35px;
+      }
+
+      .welcome-section h1 {
+        font-size: 30px;
+      }
+
+      .wallet-visual {
+        display: none;
+      }
+
+      .login-section {
+        padding: 40px 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        padding: 0 5%;
+      }
+
+      .welcome-section,
+      .login-section {
+        padding: 30px 24px;
+      }
+
+      .login-section h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <main class="login-page">
-    <section class="welcome-panel">
-      <h1>EduWallet</h1>
-      <h2>Smart payments.<br>Safer school days.</h2>
-      <p>
-        A cashless school payment system that helps parents
-        manage their child's spending and makes canteen
-        payments easier.
-      </p>
-    </section>
 
-    <section class="login-panel">
-      <form id="loginForm" class="login-card">
-        <h2>Welcome back</h2>
-        <p>Sign in to access your EduWallet account.</p>
+  <nav>
+    <a href="index.html" class="logo">EduWallet<span>.</span></a>
+    <a href="index.html" class="home-link">← Back to Home</a>
+  </nav>
 
-        <label for="username">Username</label>
-        <input
-          id="username"
-          name="username"
-          type="text"
-          required
-          autocomplete="username"
-          placeholder="Enter your username"
-        >
+  <main class="main">
 
-        <label for="password">Password</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          autocomplete="current-password"
-          placeholder="Enter password"
-        >
+    <div class="login-container">
 
-        <label for="role">Account type</label>
-        <select id="role" name="role" required>
-          <option value="">Choose your account</option>
-          <option value="Admin">School Admin</option>
-          <option value="Parent">Parent</option>
-          <option value="Student">Student</option>
-          <option value="Canteen">Canteen Staff</option>
-        </select>
+      <section class="welcome-section">
 
-        <button id="loginButton" type="submit">Sign In</button>
-        <p id="message" role="status" aria-live="polite"></p>
-      </form>
-    </section>
+        <div class="eyebrow">Welcome to EduWallet</div>
+
+        <h1>Smart payments.<br>Safer school days.</h1>
+
+        <p>
+          A smarter way to manage school canteen payments.
+          Enjoy easy cashless transactions, secure digital
+          wallets and better spending management.
+        </p>
+
+        <div class="wallet-visual">
+          <div class="wallet-top">
+            <span>EduWallet</span>
+            <span>●●●</span>
+          </div>
+          <div class="wallet-chip"></div>
+          <div class="wallet-bottom">SMART SCHOOL PAYMENTS</div>
+        </div>
+
+      </section>
+
+      <section class="login-section">
+
+        <div class="login-icon">♙</div>
+
+        <h2>Welcome back!</h2>
+
+        <p class="login-description">
+          Sign in to access your EduWallet account.
+        </p>
+
+        <form id="loginForm">
+
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            autocomplete="username"
+            placeholder="Enter your username"
+          >
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter your password"
+          >
+
+          <label for="role">Account type</label>
+          <select id="role" name="role" required>
+            <option value="">Choose your account</option>
+            <option value="Parent">Parent</option>
+            <option value="Student">Student</option>
+            <option value="Canteen">Canteen Staff</option>
+          </select>
+
+          <button id="loginButton" type="submit">
+            Sign In
+          </button>
+
+          <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="secure-note">
+          🔒 Secure login for authorized EduWallet users
+        </div>
+
+      </section>
+
+    </div>
+
   </main>
+
+  <footer>
+    © 2026 EduWallet. All rights reserved.
+  </footer>
 
   <script>
     const form = document.getElementById("loginForm");
@@ -64,7 +436,6 @@
     const button = document.getElementById("loginButton");
 
     const pages = {
-      Admin: "admin-dashboard.html",
       Parent: "wallet.html",
       Student: "student-dashboard.html",
       Canteen: "canteen-dashboard.html"
@@ -107,7 +478,7 @@
           throw new Error(data.message || "Login failed.");
         }
 
-        if (!data.user || !data.user.role) {
+        if (!data.user || !data.user.role || !data.token) {
           throw new Error(
             "Login response is missing account information."
           );
@@ -133,10 +504,15 @@
           JSON.stringify(data.user)
         );
 
+        sessionStorage.setItem("eduwalletToken", data.token);
+        sessionStorage.setItem(
+          "eduwalletUser",
+          JSON.stringify(data.user)
+        );
+
         message.textContent =
           "Login successful! Opening your dashboard...";
 
-        // Navigate to the selected account's dashboard.
         window.location.assign(destination);
 
       } catch (error) {
@@ -145,11 +521,13 @@
         message.textContent =
           error.message ||
           "Unable to connect. Please try again.";
+
       } finally {
         button.disabled = false;
         button.textContent = "Sign In";
       }
     });
   </script>
+
 </body>
 </html>

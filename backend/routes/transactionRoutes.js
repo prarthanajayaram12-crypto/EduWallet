@@ -32,10 +32,13 @@ router.get("/transactions", authMiddleware, async (req, res) => {
 
       filter.studentId = linkedStudentId;
     } else if (role === "Canteen") {
-      // Canteen can view transaction history, optionally for one student.
       if (requestedStudentId) {
         filter.studentId = requestedStudentId;
       }
+
+      // Canteen staff can see only successful student purchases.
+      filter.type = "Debit";
+      filter.status = "Success";
     } else {
       return res.status(403).json({
         message: "You do not have permission to view transactions."

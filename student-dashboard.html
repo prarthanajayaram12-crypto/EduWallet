@@ -6,8 +6,288 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduWallet | Student Dashboard</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f5fc;
+      color: #24344d;
+    }
+
+    .topbar {
+      background: #142d52;
+      color: white;
+      padding: 17px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(15, 35, 65, 0.15);
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 24px;
+      color: white;
+    }
+
+    .topbar > div {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #userName {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e4edfa;
+    }
+
+    #logoutBtn {
+      background: white;
+      color: #17365f;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #logoutBtn:hover {
+      background: #dceaff;
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 92%;
+      margin: 35px auto;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      color: #17365f;
+      font-size: 29px;
+      margin: 0 0 8px;
+    }
+
+    .page-heading p {
+      color: #687991;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    #message {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e9f5;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 15px rgba(31, 58, 92, 0.05);
+    }
+
+    .card h2 {
+      color: #17365f;
+      font-size: 19px;
+      margin: 0 0 20px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #e7edf5;
+    }
+
+    .wallet-card {
+      background: #edf5ff;
+      border: 1px solid #d5e6fa;
+    }
+
+    .wallet-card h2 {
+      border-bottom-color: #d5e6fa;
+    }
+
+    .student-id {
+      font-size: 14px;
+      color: #536982;
+      margin-bottom: 20px;
+    }
+
+    .balance-label {
+      font-size: 14px;
+      color: #536982;
+      margin-bottom: 5px;
+    }
+
+    #balance {
+      color: #174d89;
+      font-size: 35px;
+      margin: 0 0 22px;
+    }
+
+    .limits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .limit-box {
+      background: white;
+      border: 1px solid #e0eaf7;
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .limit-box p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #687991;
+    }
+
+    .limit-box strong {
+      color: #17365f;
+      font-size: 17px;
+    }
+
+    .primary-link {
+      display: inline-block;
+      background: #2466ad;
+      color: white;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .primary-link:hover {
+      background: #174d89;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      background: white;
+      font-size: 14px;
+    }
+
+    th {
+      background: #e6f0fc;
+      color: #17365f;
+      text-align: left;
+      padding: 13px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #e9eef5;
+      color: #435875;
+    }
+
+    tbody tr:hover td {
+      background: #f5f9ff;
+    }
+
+    .view-all {
+      margin-top: 18px;
+    }
+
+    .view-all a,
+    .quick-link a {
+      color: #2466ad;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .view-all a:hover,
+    .quick-link a:hover {
+      text-decoration: underline;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .quick-link {
+      background: #f4f8fe;
+      border: 1px solid #e0eaf7;
+      border-radius: 8px;
+      padding: 17px;
+    }
+
+    .quick-link a {
+      display: block;
+    }
+
+    @media (max-width: 750px) {
+      .topbar {
+        padding: 15px 18px;
+      }
+
+      .topbar h2 {
+        font-size: 20px;
+      }
+
+      .topbar > div {
+        gap: 10px;
+      }
+
+      .container {
+        width: 94%;
+        margin: 25px auto;
+      }
+
+      .page-heading h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 19px;
+      }
+
+      .quick-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .limits {
+        grid-template-columns: 1fr;
+      }
+
+      #userName {
+        font-size: 12px;
+      }
+
+      #logoutBtn {
+        padding: 8px 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="topbar">
     <h2>EduWallet</h2>
     <div>
@@ -17,22 +297,43 @@
   </header>
 
   <main class="container">
-    <h1>Student Dashboard</h1>
+
+    <div class="page-heading">
+      <h1>Student Dashboard</h1>
+      <p>View your wallet balance, spending limits and recent transactions.</p>
+    </div>
+
     <p id="message" role="status">Loading your details…</p>
 
-    <section class="card">
+    <section class="card wallet-card">
       <h2>My Wallet</h2>
-      <p>Student ID: <strong id="studentId">—</strong></p>
-      <p>Available balance</p>
+
+      <p class="student-id">
+        Student ID: <strong id="studentId">—</strong>
+      </p>
+
+      <p class="balance-label">Available Balance</p>
       <h1 id="balance">₹—</h1>
-      <p>Daily spending limit: <strong id="dailyLimit">—</strong></p>
-      <p>Weekly spending limit: <strong id="weeklyLimit">—</strong></p>
-      <a href="wallet.html">View Wallet</a>
+
+      <div class="limits">
+        <div class="limit-box">
+          <p>Daily Spending Limit</p>
+          <strong id="dailyLimit">—</strong>
+        </div>
+
+        <div class="limit-box">
+          <p>Weekly Spending Limit</p>
+          <strong id="weeklyLimit">—</strong>
+        </div>
+      </div>
+
+      <a href="wallet.html" class="primary-link">View Wallet</a>
     </section>
 
     <section class="card">
       <h2>Recent Transactions</h2>
-      <div style="overflow-x:auto">
+
+      <div class="table-wrapper">
         <table>
           <thead>
             <tr>
@@ -43,24 +344,42 @@
               <th>Status</th>
             </tr>
           </thead>
+
           <tbody id="transactionRows">
-            <tr><td colspan="5">Loading…</td></tr>
+            <tr>
+              <td colspan="5">Loading…</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p><a href="transactions.html">View all transactions</a></p>
+
+      <p class="view-all">
+        <a href="transactions.html">View All Transactions →</a>
+      </p>
     </section>
 
     <section class="card">
       <h2>Quick Links</h2>
-      <p><a href="notifications.html">My Notifications</a></p>
-      <p><a href="profile.html">My Profile</a></p>
-      <p><a href="settings.html">Settings</a></p>
+
+      <div class="quick-links">
+        <div class="quick-link">
+          <a href="notifications.html">My Notifications</a>
+        </div>
+
+        <div class="quick-link">
+          <a href="profile.html">My Profile</a>
+        </div>
+
+        <div class="quick-link">
+          <a href="settings.html">Settings</a>
+        </div>
+      </div>
     </section>
+
   </main>
 
   <script>
-const API = "https://eduwallet-c8hd.onrender.com/api";
+    const API = "https://eduwallet-c8hd.onrender.com/api";
     const token = sessionStorage.getItem("token");
 
     let user = {};
@@ -202,5 +521,6 @@ const API = "https://eduwallet-c8hd.onrender.com/api";
       }
     }
   </script>
+
 </body>
 </html>

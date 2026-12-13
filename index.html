@@ -1,298 +1,753 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduWallet | School Payments</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduWallet | Smart School Payments</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #101d40;
+    --blue: #3563ed;
+    --muted: #74809a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f9fd;
+    color: var(--navy);
+}
+
+/* NAVBAR */
+
+.navbar {
+    padding: 14px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c58b;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    padding: 45px 7%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 25px;
+    background:
+        radial-gradient(circle at 85% 40%, #e0eaff, transparent 32%),
+        linear-gradient(120deg, #ffffff, #f2f6ff);
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #dbe5ff;
+    border-radius: 30px;
+    background: #f1f5ff;
+    color: #3159c9;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    background: #3563ed;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 4.5vw, 55px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-description {
+    max-width: 490px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #566580;
+}
+
+.note-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #e8efff;
+    color: var(--blue);
+}
+
+/* WALLET ILLUSTRATION */
+
+.visual-area {
+    min-height: 310px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: #dce7ff;
+    border-radius: 50%;
+}
+
+.wallet-card {
+    position: relative;
+    z-index: 2;
+    width: 290px;
+    padding: 23px;
+    border-radius: 21px;
+    color: white;
+    background: linear-gradient(140deg, #192e62, #3563ed);
+    box-shadow: 0 22px 45px rgba(38, 76, 174, 0.24);
+    transform: rotate(-4deg);
+}
+
+.wallet-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.wallet-brand {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.wallet-symbol {
+    font-size: 23px;
+}
+
+.balance-label {
+    font-size: 11px;
+    color: #c7d6ff;
+    margin-bottom: 7px;
+}
+
+.balance {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.wallet-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wallet-bottom small {
+    display: block;
+    font-size: 10px;
+    color: #c7d6ff;
+    margin-bottom: 4px;
+}
+
+.wallet-bottom strong {
+    font-size: 12px;
+}
+
+.rfid-chip {
+    width: 36px;
+    height: 26px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #f8e8aa, #d7b965);
+}
+
+.rfid-tag {
+    position: absolute;
+    z-index: 3;
+    top: 15px;
+    left: 0;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 12px;
+    color: #3159c9;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(29,49,91,.12);
+}
+
+.transaction-card {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 12px;
+    width: 195px;
+    padding: 14px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(29,49,91,.13);
+    animation: float 4s ease-in-out infinite;
+}
+
+.transaction-heading {
+    font-size: 10px;
+    color: #8792a8;
+    margin-bottom: 12px;
+}
+
+.transaction-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transaction-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #e9f8f1;
+    color: #159b68;
+}
+
+.transaction-info strong {
+    display: block;
+    font-size: 10px;
+}
+
+.transaction-info small {
+    font-size: 9px;
+    color: #9aa4b5;
+}
+
+.transaction-amount {
+    margin-left: auto;
+    color: #159b68;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* LOGIN SECTION */
+
+.access-section {
+    padding: 48px 7%;
+    text-align: center;
+    background: white;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 370px));
+    justify-content: center;
+    gap: 22px;
+}
+
+.access-card {
+    padding: 25px;
+    text-align: left;
+    border: 1px solid #e7ebf4;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(25,45,90,.05);
+    transition: .3s;
+}
+
+.access-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8caff;
+    box-shadow: 0 15px 30px rgba(45,86,190,.12);
+}
+
+.access-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #edf3ff;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.access-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.access-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 60px;
+    margin-bottom: 17px;
+}
+
+.access-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.access-link:hover {
+    background: #204bd0;
+}
+
+.user-card .access-icon {
+    background: #e9f8f1;
+}
+
+.user-card .access-link {
+    background: #117b6d;
+}
+
+.user-card .access-link:hover {
+    background: #0d6258;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 45px 7%;
+    background: #f5f8ff;
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.feature-card {
+    padding: 22px;
+    text-align: left;
+    background: white;
+    border: 1px solid #e9eef8;
+    border-radius: 15px;
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(29,49,91,.07);
+}
+
+.feature-icon {
+    font-size: 24px;
+    margin-bottom: 13px;
+}
+
+.feature-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 22px 7%;
+    background: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #c5cee1;
+    font-size: 12px;
+}
+
+.footer-brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+}
+
+.footer-brand span {
+    color: #83a4ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+        gap: 5px;
+        text-align: center;
     }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      background: #f3f5fb;
-      color: #202b46;
+    .hero-content {
+        margin: auto;
     }
 
-    .left-panel {
-      flex: 1;
-      background: linear-gradient(145deg, #182b59, #4265b7);
-      color: white;
-      padding: 65px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
     }
 
-    .brand {
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 45px;
+    .hero-note {
+        justify-content: center;
     }
 
-    .left-panel h1 {
-      font-size: 42px;
-      line-height: 1.2;
-      margin-bottom: 20px;
+    .visual-area {
+        max-width: 420px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 13px 6%;
     }
 
-    .left-panel p {
-      font-size: 16px;
-      line-height: 1.8;
-      color: #e1e8ff;
-      max-width: 440px;
+    .nav-right {
+        font-size: 10px;
     }
 
-    .right-panel {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
+    .hero {
+        padding: 35px 6%;
     }
 
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: white;
-      padding: 38px;
-      border-radius: 18px;
-      box-shadow: 0 12px 40px #1c2c5010;
+    .hero h1 {
+        letter-spacing: -1px;
     }
 
-    .login-card h2 {
-      font-size: 27px;
-      margin-bottom: 10px;
+    .visual-area {
+        transform: scale(.85);
+        margin: -15px auto;
     }
 
-    .subtitle {
-      color: #788198;
-      margin-bottom: 30px;
-      line-height: 1.5;
+    .access-section,
+    .features {
+        padding: 40px 6%;
     }
 
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      margin-bottom: 9px;
+    .access-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
     }
 
-    input, select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #dce1ec;
-      border-radius: 9px;
-      margin-bottom: 20px;
-      font-size: 15px;
-      background: white;
-      color: #202b46;
+    .access-card p {
+        min-height: auto;
     }
 
-    input:focus, select:focus {
-      outline: 2px solid #a9bdf7;
-      border-color: #4265b7;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      background: #3156a8;
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #24468f;
-    }
-
-    button:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    #message {
-      margin-top: 18px;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
+    .section-title {
+        font-size: 25px;
     }
 
     .footer {
-      margin-top: 25px;
-      color: #8991a5;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      body {
         flex-direction: column;
-      }
-
-      .left-panel {
-        padding: 30px;
-      }
-
-      .brand {
-        margin-bottom: 20px;
-      }
-
-      .left-panel h1 {
-        font-size: 30px;
-      }
-
-      .right-panel {
-        padding: 25px 16px;
-      }
-
-      .login-card {
-        padding: 28px;
-      }
+        text-align: center;
     }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <section class="left-panel">
-    <div class="brand">EduWallet</div>
-    <h1>Smart payments.<br>Safer school days.</h1>
-    <p>
-      A cashless school payment system that helps parents
-      manage their child's spending and makes canteen
-      payments easier.
+
+<nav class="navbar">
+    <div class="logo">Edu<span>Wallet.</span></div>
+    <div class="nav-right">
+        <span class="status-dot"></span>
+        Smart School Payment Platform
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            SMARTER SCHOOL CANTEENS
+        </div>
+
+        <h1>
+            A better way to
+            manage <span>school payments.</span>
+        </h1>
+
+        <p class="hero-description">
+            Making school canteen payments simple and convenient.
+            EduWallet brings RFID-based cashless transactions,
+            digital wallets and parental spending management
+            together in one platform.
+        </p>
+
+        <div class="hero-note">
+            <div class="note-icon">✓</div>
+            Simple. Convenient. Cashless.
+        </div>
+
+    </div>
+
+    <div class="visual-area">
+
+        <div class="visual-glow"></div>
+
+        <div class="rfid-tag">
+            ◉ &nbsp; RFID PAYMENT
+        </div>
+
+        <div class="wallet-card">
+
+            <div class="wallet-top">
+                <div class="wallet-brand">EduWallet.</div>
+                <div class="wallet-symbol">◈</div>
+            </div>
+
+            <div class="balance-label">DIGITAL WALLET</div>
+            <div class="balance">Smart Payments</div>
+
+            <div class="wallet-bottom">
+                <div>
+                    <small>PAYMENT METHOD</small>
+                    <strong>RFID Enabled</strong>
+                </div>
+                <div class="rfid-chip"></div>
+            </div>
+
+        </div>
+
+        <div class="transaction-card">
+            <div class="transaction-heading">TRANSACTION PREVIEW</div>
+
+            <div class="transaction-row">
+                <div class="transaction-icon">✓</div>
+
+                <div class="transaction-info">
+                    <strong>Payment Processed</strong>
+                    <small>Digital transaction</small>
+                </div>
+
+                <div class="transaction-amount">Done</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="access-section" id="login">
+
+    <div class="section-label">GET STARTED</div>
+
+    <h2 class="section-title">Your EduWallet, Your Access.</h2>
+
+    <p class="section-subtitle">
+        Choose your portal to continue to your account.
     </p>
-  </section>
 
-  <main class="right-panel">
-    <form class="login-card" id="loginForm">
-      <h2>Welcome back</h2>
-      <p class="subtitle">
-        Sign in to access your EduWallet account.
-      </p>
+    <div class="access-grid">
 
-      <label for="username">Username</label>
-      <input
-        type="text"
-        id="username"
-        placeholder="Enter your username"
-        autocomplete="username"
-        required
-      >
+        <div class="access-card">
 
-      <label for="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        required
-      >
+            <div class="access-icon">🏫</div>
 
-      <label for="role">Account type</label>
-      <select id="role" required>
-        <option value="">Choose your account</option>
-        <option value="Admin">School Admin</option>
-        <option value="Parent">Parent</option>
-        <option value="Student">Student</option>
-        <option value="Canteen">Canteen Staff</option>
-      </select>
+            <h3>School Admin</h3>
 
-      <button type="submit" id="loginButton">Sign In</button>
-      <p id="message" role="status" aria-live="polite"></p>
+            <p>
+                Manage student information, create user accounts,
+                oversee school activities and monitor canteen
+                transactions through the admin dashboard.
+            </p>
 
-      <div class="footer">
-        EduWallet · School Cashless Payment System
-      </div>
-    </form>
-  </main>
+            <a href="admin-login.html" class="access-link">
+                <span>Access Admin Portal</span>
+                <span>→</span>
+            </a>
 
-  <script>
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("message");
-    const button = document.getElementById("loginButton");
+        </div>
 
-    const pages = {
-      Admin: "admin-dashboard.html",
-      Parent: "wallet.html",
-      Student: "student-dashboard.html",
-      Canteen: "canteen-dashboard.html"
-    };
+        <div class="access-card user-card">
 
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
+            <div class="access-icon">👨‍👩‍👧</div>
 
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value;
-      const selectedRole = document.getElementById("role").value;
+            <h3>School Users</h3>
 
-      message.textContent = "";
-      button.disabled = true;
-      button.textContent = "Signing in...";
+            <p>
+                Parents, students and canteen staff can access
+                their respective accounts to manage wallets,
+                view transactions and process payments.
+            </p>
 
-      try {
-        const response = await fetch(
-          "https://eduwallet-c8hd.onrender.com/api/login",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ username, password })
-          }
-        );
+            <a href="login.html" class="access-link">
+                <span>Access User Portal</span>
+                <span>→</span>
+            </a>
 
-        const data = await response.json();
+        </div>
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Login failed.");
-        }
+    </div>
 
-        if (!data.user || !data.user.role) {
-          throw new Error("Account information is missing from the login response.");
-        }
+</section>
 
-        if (data.user.role !== selectedRole) {
-          throw new Error(
-            "Please select the correct account type for this username."
-          );
-        }
+<section class="features">
 
-        const destination = pages[data.user.role];
+    <div class="section-label">WHY EDUWALLET</div>
 
-        if (!destination) {
-          throw new Error("No dashboard is configured for this account.");
-        }
+    <h2 class="section-title">Everything in One Place.</h2>
 
-        sessionStorage.setItem("token", data.token);
-        sessionStorage.setItem("user", JSON.stringify(data.user));
-        sessionStorage.setItem("eduwalletToken", data.token);
-        sessionStorage.setItem("eduwalletUser", JSON.stringify(data.user));
+    <p class="section-subtitle">
+        A connected payment experience for the school community.
+    </p>
 
-        message.style.color = "#18794e";
-        message.textContent = "Login successful! Opening your dashboard...";
+    <div class="feature-grid">
 
-        window.location.assign(destination);
+        <div class="feature-card">
+            <div class="feature-icon">💳</div>
+            <h3>RFID-Based Payments</h3>
+            <p>
+                Simplify school canteen payments with
+                RFID-based student identification.
+            </p>
+        </div>
 
-      } catch (error) {
-        console.error("EduWallet login error:", error);
-        message.style.color = "#c62828";
-        message.textContent = error.message ||
-          "Unable to connect. Please try again.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Sign In";
-      }
-    });
-  </script>
+        <div class="feature-card">
+            <div class="feature-icon">👨‍👩‍👧</div>
+            <h3>Parental Spending Control</h3>
+            <p>
+                Help parents monitor transactions and
+                set daily or weekly spending limits.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Centralized Management</h3>
+            <p>
+                Keep student details, wallet information
+                and transaction records organized.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-brand">Edu<span>Wallet.</span></div>
+
+    <p>
+        Making school canteen payments smarter.<br>
+        © 2026 EduWallet. All rights reserved.
+    </p>
+
+</footer>
+
 </body>
 </html>

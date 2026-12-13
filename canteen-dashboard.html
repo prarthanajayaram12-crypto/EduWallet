@@ -6,7 +6,327 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduWallet | Canteen Dashboard</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f0f5fc;
+      color: #24344d;
+    }
+
+    .topbar {
+      background: #142d52;
+      color: white;
+      padding: 17px 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(15, 35, 65, 0.15);
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 24px;
+      color: white;
+    }
+
+    .topbar > div {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #userName {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e4edfa;
+    }
+
+    #logoutBtn {
+      background: white;
+      color: #17365f;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #logoutBtn:hover {
+      background: #dceaff;
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 92%;
+      margin: 35px auto;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      color: #17365f;
+      font-size: 29px;
+      margin: 0 0 8px;
+    }
+
+    .page-heading p {
+      color: #687991;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e9f5;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 15px rgba(31, 58, 92, 0.05);
+    }
+
+    .card h2 {
+      color: #17365f;
+      font-size: 19px;
+      margin: 0 0 20px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid #e7edf5;
+    }
+
+    .card h3 {
+      color: #17365f;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #344a67;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d3deec;
+      border-radius: 7px;
+      outline: none;
+      font-size: 14px;
+      background: #fbfdff;
+      color: #24344d;
+    }
+
+    .form-group input:focus {
+      border-color: #3678c9;
+      box-shadow: 0 0 0 3px rgba(54, 120, 201, 0.12);
+    }
+
+    #payBtn,
+    #refreshDemandBtn {
+      background: #2466ad;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #payBtn {
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    #payBtn:hover,
+    #refreshDemandBtn:hover {
+      background: #174d89;
+    }
+
+    #payBtn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #message {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+
+    .result-card {
+      background: #edf5ff;
+      border: 1px solid #d5e6fa;
+    }
+
+    .result-card h2 {
+      border-bottom-color: #d5e6fa;
+    }
+
+    .result-details {
+      display: grid;
+      gap: 12px;
+    }
+
+    .result-item {
+      background: white;
+      border: 1px solid #e0eaf7;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 14px;
+      color: #435875;
+    }
+
+    #resultBalance {
+      margin: 0;
+      padding: 16px;
+      border-radius: 8px;
+      background: #dcecff;
+      color: #174d89;
+      font-size: 17px;
+    }
+
+    .demand-description {
+      color: #687991;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: -5px 0 17px;
+    }
+
+    #demandMessage {
+      color: #526982;
+      font-size: 14px;
+      margin: 18px 0 12px;
+    }
+
+    #demandResults {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    #demandResults table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: white;
+    }
+
+    #demandResults th {
+      background: #e6f0fc;
+      color: #17365f;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 12px;
+      white-space: nowrap;
+    }
+
+    #demandResults td {
+      padding: 12px;
+      border-bottom: 1px solid #e9eef5;
+      color: #435875;
+    }
+
+    #demandResults tr:hover td {
+      background: #f5f9ff;
+    }
+
+    #demandNote {
+      color: #8492a5;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    .dashboard-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 5px 0 35px;
+    }
+
+    .dashboard-links a {
+      display: inline-block;
+      background: white;
+      color: #2466ad;
+      text-decoration: none;
+      border: 1px solid #d5e3f3;
+      border-radius: 8px;
+      padding: 12px 17px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(31, 58, 92, 0.04);
+    }
+
+    .dashboard-links a:hover {
+      background: #e6f0fc;
+      border-color: #9fc1e9;
+    }
+
+    @media (max-width: 750px) {
+      .topbar {
+        padding: 15px 18px;
+      }
+
+      .topbar h2 {
+        font-size: 20px;
+      }
+
+      .topbar > div {
+        gap: 10px;
+      }
+
+      .container {
+        width: 94%;
+        margin: 25px auto;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .page-heading h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 19px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      #userName {
+        font-size: 12px;
+      }
+
+      #logoutBtn {
+        padding: 8px 12px;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="topbar">
     <h2>EduWallet</h2>
@@ -17,48 +337,68 @@
   </header>
 
   <main class="container">
-    <h1>Canteen Dashboard</h1>
-    <p>Process student purchases and review estimated food demand.</p>
+
+    <div class="page-heading">
+      <h1>Canteen Dashboard</h1>
+      <p>Process student purchases and review estimated food demand.</p>
+    </div>
+
     <p id="message" role="status"></p>
 
-    <section class="card">
-      <h2>RFID Payment</h2>
+    <div class="dashboard-grid">
 
-      <form id="paymentForm">
-        <div class="form-group">
-          <label for="rfidCardId">RFID Card ID</label>
-          <input id="rfidCardId" type="text"
-                 placeholder="Scan or enter card ID"
-                 autocomplete="off" required>
+      <section class="card">
+        <h2>RFID Payment</h2>
+
+        <form id="paymentForm">
+          <div class="form-group">
+            <label for="rfidCardId">RFID Card ID</label>
+            <input id="rfidCardId" type="text"
+              placeholder="Scan or enter card ID"
+              autocomplete="off" required>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Purchase amount (₹)</label>
+            <input id="amount" type="number"
+              min="0.01" max="100000" step="0.01"
+              placeholder="Enter amount" required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Purchase description</label>
+            <input id="description" type="text"
+              maxlength="120" placeholder="e.g. Lunch">
+          </div>
+
+          <button id="payBtn" type="submit">Process Payment</button>
+        </form>
+      </section>
+
+      <section class="card result-card">
+        <h2>Payment Result</h2>
+
+        <div class="result-details">
+          <div class="result-item" id="resultStudent">
+            Student: —
+          </div>
+
+          <div class="result-item" id="resultAmount">
+            Amount paid: —
+          </div>
+
+          <h3 id="resultBalance">
+            Remaining balance: —
+          </h3>
         </div>
+      </section>
 
-        <div class="form-group">
-          <label for="amount">Purchase amount (₹)</label>
-          <input id="amount" type="number" min="0.01"
-                 max="100000" step="0.01"
-                 placeholder="Enter amount" required>
-        </div>
-
-        <div class="form-group">
-          <label for="description">Purchase description</label>
-          <input id="description" type="text" maxlength="120"
-                 placeholder="e.g. Lunch">
-        </div>
-
-        <button id="payBtn" type="submit">Process Payment</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>Payment Result</h2>
-      <p id="resultStudent">Student: —</p>
-      <p id="resultAmount">Amount paid: —</p>
-      <h3 id="resultBalance">Remaining balance: —</h3>
-    </section>
+    </div>
 
     <section class="card">
       <h2>AI Canteen Demand Prediction</h2>
-      <p>
+
+      <p class="demand-description">
         Estimated demand based on successful RFID purchases
         recorded during the last seven days.
       </p>
@@ -72,17 +412,18 @@
       </p>
 
       <div id="demandResults"></div>
+
       <p id="demandNote">
         Estimates use recent purchase counts and may be limited
         when little historical data is available.
       </p>
     </section>
 
-    <p>
+    <div class="dashboard-links">
       <a href="transactions.html">Transaction History</a>
-      &nbsp; | &nbsp;
       <a href="notifications.html">Notifications</a>
-    </p>
+    </div>
+
   </main>
 
   <script>
